@@ -1,5 +1,6 @@
 package com.example.demo.entity;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 import com.example.demo.enums.StatutDon;
@@ -15,6 +16,8 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 @Entity
 @Table(name = "dons")
 public class Don {
@@ -28,16 +31,23 @@ public class Don {
     private String categorie;
     private Double quantite;
     private String unite;
+    private String localisation;
+    private Double latitude;
+    private Double longitude;
+    private LocalDate dateExpiration;
+    private String photos;
 
     @Enumerated(EnumType.STRING)
     private StatutDon statut;
 
     private String adresseCollecte;
     private String ville;
+    @JsonIgnore
     @ManyToOne
 @JoinColumn(name = "stock_id")
 private Stock stock;
 
+    @JsonIgnore
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "donateur_id")
     private Utilisateur donateur;
@@ -133,5 +143,44 @@ private Stock stock;
 
     public void setDateCreation(LocalDateTime dateCreation) {
         this.dateCreation = dateCreation;
+    }
+    public String getLocalisation() {
+    return localisation;
+    }
+
+    public void setLocalisation(String localisation) {
+        this.localisation = localisation;
+    }
+
+    public Double getLatitude() {
+        return latitude;
+    }
+
+    public void setLatitude(Double latitude) {
+        this.latitude = latitude;
+    }
+
+    public Double getLongitude() {
+        return longitude;
+    }
+
+    public void setLongitude(Double longitude) {
+        this.longitude = longitude;
+    }
+
+    public LocalDate getDateExpiration() {
+        return dateExpiration;
+    }
+
+    public void setDateExpiration(LocalDate dateExpiration) {
+        this.dateExpiration = dateExpiration;
+    }
+
+    public String getPhotos() {
+        return photos;
+    }
+
+    public void setPhotos(String photos) {
+        this.photos = photos;
     }
 }

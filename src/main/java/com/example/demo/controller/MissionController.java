@@ -20,6 +20,7 @@ import com.example.demo.enums.StatutMission;
 import com.example.demo.repository.MissionRepository;
 
 import lombok.RequiredArgsConstructor;
+
 @RestController
 @RequestMapping("/api/missions")
 @RequiredArgsConstructor
@@ -53,8 +54,11 @@ public class MissionController {
     // PUT /api/missions/{id}
     @PutMapping("/{id}")
     public ResponseEntity<ApiResponse<Mission>> update(
-            @PathVariable Long id, @RequestBody Mission details) {
+            @PathVariable Long id,
+            @RequestBody Mission details
+    ) {
         return missionRepository.findById(id).map(m -> {
+
             m.setType(details.getType());
             m.setDescription(details.getDescription());
             m.setDateDebut(details.getDateDebut());
@@ -62,7 +66,19 @@ public class MissionController {
             m.setStatut(details.getStatut());
             m.setLieu(details.getLieu());
             m.setNbBenevoles(details.getNbBenevoles());
-            return ResponseEntity.ok(ApiResponse.ok("Mission mise à jour", missionRepository.save(m)));
+
+            m.setDon(details.getDon());
+            m.setLivreur(details.getLivreur());
+            m.setAssociation(details.getAssociation());
+
+            m.setDatePlanification(details.getDatePlanification());
+            m.setDateCollecte(details.getDateCollecte());
+            m.setDateLivraison(details.getDateLivraison());
+
+            Mission updated = missionRepository.save(m);
+
+            return ResponseEntity.ok(ApiResponse.ok("Mission mise à jour", updated));
+
         }).orElse(ResponseEntity.status(HttpStatus.NOT_FOUND)
                 .body(ApiResponse.error("Mission introuvable avec l'id : " + id)));
     }
@@ -74,14 +90,10 @@ public class MissionController {
             return ResponseEntity.status(HttpStatus.NOT_FOUND)
                     .body(ApiResponse.error("Mission introuvable avec l'id : " + id));
         }
-        missionRepository.deleteById(id);
-        return ResponseEntity.ok(ApiResponse.ok("Mission supprimée", null));
-    }
 
-    // GET /api/missions/disponibles
-    @GetMapping("/disponibles")
-    public ResponseEntity<ApiResponse<List<Mission>>> getDisponibles() {
-        return ResponseEntity.ok(ApiResponse.ok(missionRepository.findMissionsDisponibles()));
+        missionRepository.deleteById(id);
+
+        return ResponseEntity.ok(ApiResponse.ok("Mission supprimée", null));
     }
 
     // GET /api/missions/association/{associationId}
@@ -90,10 +102,16 @@ public class MissionController {
         return ResponseEntity.ok(ApiResponse.ok(missionRepository.findByAssociationId(associationId)));
     }
 
-    // GET /api/missions/benevole/{benevoleId}
-    @GetMapping("/benevole/{benevoleId}")
-    public ResponseEntity<ApiResponse<List<Mission>>> getByBenevole(@PathVariable Long benevoleId) {
-        return ResponseEntity.ok(ApiResponse.ok(missionRepository.findByBenevoleId(benevoleId)));
+    // GET /api/missions/livreur/{livreurId}
+    @GetMapping("/livreur/{livreurId}")
+    public ResponseEntity<ApiResponse<List<Mission>>> getByLivreur(@PathVariable Long livreurId) {
+        return ResponseEntity.ok(ApiResponse.ok(missionRepository.findByLivreurId(livreurId)));
+    }
+
+    // GET /api/missions/don/{donId}
+    @GetMapping("/don/{donId}")
+    public ResponseEntity<ApiResponse<List<Mission>>> getByDon(@PathVariable Long donId) {
+        return ResponseEntity.ok(ApiResponse.ok(missionRepository.findByDonId(donId)));
     }
 
     // GET /api/missions/statut/{statut}
@@ -102,13 +120,20 @@ public class MissionController {
         return ResponseEntity.ok(ApiResponse.ok(missionRepository.findByStatut(statut)));
     }
 
-    // PATCH /api/missions/{id}/statut
+    // PATCH /api/missions/{id}/statut?statut=PLANIFIEE
     @PatchMapping("/{id}/statut")
     public ResponseEntity<ApiResponse<Mission>> updateStatut(
-            @PathVariable Long id, @RequestParam StatutMission statut) {
+            @PathVariable Long id,
+            @RequestParam StatutMission statut
+    ) {
         return missionRepository.findById(id).map(m -> {
+
             m.setStatut(statut);
-            return ResponseEntity.ok(ApiResponse.ok("Statut mis à jour", missionRepository.save(m)));
+
+            Mission updated = missionRepository.save(m);
+
+            return ResponseEntity.ok(ApiResponse.ok("Statut mis à jour", updated));
+
         }).orElse(ResponseEntity.status(HttpStatus.NOT_FOUND)
                 .body(ApiResponse.error("Mission introuvable avec l'id : " + id)));
     }

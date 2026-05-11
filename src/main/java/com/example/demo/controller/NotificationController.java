@@ -46,18 +46,18 @@ public class NotificationController {
     @GetMapping("/utilisateur/{userId}")
     public ResponseEntity<ApiResponse<List<Notification>>> getByUtilisateur(@PathVariable Long userId) {
         return ResponseEntity.ok(ApiResponse.ok(
-                notificationRepository.findByDestinataireIdOrderByDateEnvoiDesc(userId)));
+                notificationRepository.findByUtilisateurIdOrderByDateCreationDesc(userId)));
     }
     // GET /api/notifications/utilisateur/{userId}/non-lues
     @GetMapping("/utilisateur/{userId}/non-lues")
     public ResponseEntity<ApiResponse<List<Notification>>> getNonLues(@PathVariable Long userId) {
         return ResponseEntity.ok(ApiResponse.ok(
-                notificationRepository.findByDestinataireIdAndEstLue(userId, false)));
+                notificationRepository.findByUtilisateurIdAndEstLue(userId, false)));
     }
     // GET /api/notifications/utilisateur/{userId}/count-non-lues
     @GetMapping("/utilisateur/{userId}/count-non-lues")
     public ResponseEntity<ApiResponse<Long>> countNonLues(@PathVariable Long userId) {
-        long count = notificationRepository.countByDestinataireIdAndEstLue(userId, false);
+        long count = notificationRepository.countByUtilisateurIdAndEstLue(userId, false);
         return ResponseEntity.ok(ApiResponse.ok(count));
     }
     // PATCH /api/notifications/{id}/marquer-lue

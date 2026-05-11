@@ -9,6 +9,7 @@ import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.Table;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -31,7 +32,8 @@ public class Beneficiaire extends Utilisateur {
     @Column(nullable = false)
     private String statut = "ACTIF";
 
-    // ✅ CORRIGE mappedBy
+    // CORRIGE mappedBy
+    @JsonIgnore
     @ManyToMany(mappedBy = "beneficiaires")
     private List<Distribution> distributions = new ArrayList<>();
 

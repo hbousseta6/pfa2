@@ -1,5 +1,6 @@
 package com.example.demo.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -20,10 +21,12 @@ public class Stock {
     private LocalDateTime dateMiseAJour;
     private Integer seuilMinimum;
 
+    @JsonIgnore
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "fournisseur_id")
     private FournisseurStockage fournisseur;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "stock", cascade = CascadeType.ALL)
     private List<Don> dons = new ArrayList<>();
 //@OneToMany(mappedBy = "stock")

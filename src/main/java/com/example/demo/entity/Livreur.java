@@ -5,6 +5,7 @@ import lombok.*;
 
 import java.util.ArrayList;
 import java.util.List;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @Entity
 @Table(name = "livreurs")
@@ -25,6 +26,7 @@ public class Livreur extends Utilisateur {
 
     private Float noteMoyenne;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "livreur", cascade = CascadeType.ALL)
     private List<Mission> missions = new ArrayList<>();
 

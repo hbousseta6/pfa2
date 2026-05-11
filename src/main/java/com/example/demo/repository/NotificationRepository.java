@@ -11,17 +11,17 @@ import java.util.List;
 @Repository
 public interface NotificationRepository extends JpaRepository<Notification, Long> {
 
-    List<Notification> findByDestinataireId(Long utilisateurId);
+    List<Notification> findByUtilisateurId(Long utilisateurId);
 
-    List<Notification> findByDestinataireIdAndEstLue(Long utilisateurId, Boolean estLue);
+    List<Notification> findByUtilisateurIdAndEstLue(Long utilisateurId, Boolean estLue);
 
-    List<Notification> findByDestinataireIdOrderByDateEnvoiDesc(Long utilisateurId);
+    List<Notification> findByUtilisateurIdOrderByDateCreationDesc(Long utilisateurId);
 
-    long countByDestinataireIdAndEstLue(Long utilisateurId, Boolean estLue);
+    long countByUtilisateurIdAndEstLue(Long utilisateurId, Boolean estLue);
 
     // Marquer toutes les notifications d'un utilisateur comme lues
     @Modifying
     @Transactional
-    @Query("UPDATE Notification n SET n.estLue = true WHERE n.destinataire.id = :userId")
+    @Query("UPDATE Notification n SET n.estLue = true WHERE n.utilisateurId = :userId")
     int marquerToutesLues(@Param("userId") Long utilisateurId);
 }

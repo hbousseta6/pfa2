@@ -19,7 +19,7 @@ public interface DonRepository extends JpaRepository<Don, Long> {
 
     List<Don> findByDonateurId(Long donateurId);
 
-    List<Don> findByStatutOrderByDatePublicationDesc(StatutDon statut);
+    List<Don> findByStatutOrderByDateCreationDesc(StatutDon statut);
 
     // Dons qui expirent avant une date donnée
     List<Don> findByDateExpirationBeforeAndStatutNot(LocalDate date, StatutDon statut);
@@ -48,7 +48,7 @@ public interface DonRepository extends JpaRepository<Don, Long> {
     List<Object[]> countByStatut();
 
     // Dons publiés non encore collectés
-    @Query("SELECT d FROM Don d WHERE d.statut = 'PUBLIE' AND d.collecte IS NULL")
-    List<Don> findDonsPubliesNonCollectes();
+    @Query("SELECT d FROM Don d WHERE d.statut = 'PUBLIE'")
+List<Don> findDonsPubliesNonCollectes();
 }
 

@@ -21,7 +21,7 @@ import com.example.demo.enums.StatutDon;
 import com.example.demo.repository.DonRepository;
 
 import lombok.RequiredArgsConstructor;
-
+//@CrossOrigin(origins = "http://localhost:5173")
 @RestController
 @RequestMapping("/api/dons")
 @RequiredArgsConstructor
