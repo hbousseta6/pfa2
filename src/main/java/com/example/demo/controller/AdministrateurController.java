@@ -84,5 +84,49 @@ public class AdministrateurController {
         List<Utilisateur> enAttente = utilisateurRepository.findByEstValide(false);
         return ResponseEntity.ok(ApiResponse.ok(enAttente));
     }
+
+    // GET /api/administrateurs/utilisateurs
+    @GetMapping("/utilisateurs")
+    public ResponseEntity<ApiResponse<List<Utilisateur>>> getAllUtilisateurs() {
+        return ResponseEntity.ok(ApiResponse.ok(utilisateurRepository.findAll()));
+    }
+
+    // PUT /api/administrateurs/utilisateurs/{id}
+    @PutMapping("/utilisateurs/{id}")
+    public ResponseEntity<ApiResponse<Utilisateur>> updateUtilisateur(
+            @PathVariable Long id, @RequestBody Utilisateur details) {
+        return utilisateurRepository.findById(id).map(u -> {
+            u.setNom(details.getNom());
+            u.setPrenom(details.getPrenom());
+            u.setEmail(details.getEmail());
+            u.setTelephone(details.getTelephone());
+            u.setRole(details.getRole());
+            u.setEstValide(details.isEstValide());
+            return ResponseEntity.ok(ApiResponse.ok("Utilisateur mis à jour", utilisateurRepository.save(u)));
+        }).orElse(ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(ApiResponse.error("Utilisateur introuvable avec l'id : " + id)));
+    }
+
+    // PATCH /api/administrateurs/bloquer-compte/{userId}
+    @PatchMapping("/bloquer-compte/{userId}")
+    public ResponseEntity<ApiResponse<Utilisateur>> bloquerCompte(@PathVariable Long userId) {
+        return utilisateurRepository.findById(userId).map(u -> {
+            u.setEstValide(false);
+            Utilisateur updated = utilisateurRepository.save(u);
+            return ResponseEntity.ok(ApiResponse.ok("Compte bloqué/suspendu avec succès", updated));
+        }).orElse(ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(ApiResponse.error("Utilisateur introuvable avec l'id : " + userId)));
+    }
+
+    // DELETE /api/administrateurs/utilisateurs/{userId}
+    @DeleteMapping("/utilisateurs/{userId}")
+    public ResponseEntity<ApiResponse<Void>> deleteUtilisateur(@PathVariable Long userId) {
+        if (!utilisateurRepository.existsById(userId)) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(ApiResponse.error("Utilisateur introuvable avec l'id : " + userId));
+        }
+        utilisateurRepository.deleteById(userId);
+        return ResponseEntity.ok(ApiResponse.ok("Utilisateur supprimé", null));
+    }
 }
 

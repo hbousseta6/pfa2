@@ -2,18 +2,20 @@ package com.example.demo.controller;
 
 import com.example.demo.dtos.ApiResponse;
 import com.example.demo.dtos.RegisterRequest;
-import com.example.demo.entity.Utilisateur;
+import com.example.demo.dtos.LoginRequest;
+import com.example.demo.entity.*;
 import com.example.demo.enums.RoleUtilisateur;
 import com.example.demo.repository.UtilisateurRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import java.util.ArrayList;
 
 @RestController
 @RequestMapping("/api/auth")
 @RequiredArgsConstructor
-@CrossOrigin(origins = "*")
+//@CrossOrigin(origins = "*")
 public class AuthController {
 
     private final UtilisateurRepository utilisateurRepository;
@@ -40,19 +42,105 @@ public class AuthController {
                     .body(ApiResponse.error("Rôle invalide : " + req.getRole()));
         }
 
-        // Créer et sauvegarder l'utilisateur
-        Utilisateur utilisateur = new Utilisateur();
+        // Créer l'instance polymorphique correspondante
+        Utilisateur utilisateur;
+        switch (role) {
+            case DONATEUR:
+                Donateur donateur = new Donateur();
+                donateur.setTypeOrganisation("PARTICULIER");
+                donateur.setAdresse("");
+                donateur.setSiret("");
+                utilisateur = donateur;
+                break;
+            case BENEFICIAIRE:
+                Beneficiaire beneficiaire = new Beneficiaire();
+                beneficiaire.setSituationSociale("Non renseignée");
+                beneficiaire.setTailleFamille(1);
+                beneficiaire.setScorePriorite(0);
+                beneficiaire.setStatut("ACTIF");
+                beneficiaire.setAdresse("");
+                utilisateur = beneficiaire;
+                break;
+            case LIVREUR:
+                Livreur livreur = new Livreur();
+                livreur.setVehicule("Non renseigné");
+                livreur.setPermisCategorie("B");
+                livreur.setDisponible(true);
+                livreur.setPositionActuelle("Non renseignée");
+                livreur.setNoteMoyenne(5.0f);
+                utilisateur = livreur;
+                break;
+            case ASSOCIATION:
+                Association1 association = new Association1();
+                association.setNomAssociation(req.getNom() + " Association");
+                association.setNumeroAgrement("AGR-" + System.currentTimeMillis());
+                association.setZoneGeographique("Non renseignée");
+                association.setAdresse("");
+                utilisateur = association;
+                break;
+            case ADMINISTRATEUR:
+                Administrateur1 admin = new Administrateur1();
+                admin.setNiveauAcces("STANDARD");
+                utilisateur = admin;
+                break;
+            case BENEVOLE:
+                Benevole benevole = new Benevole();
+                benevole.setDisponibilite("Semaine");
+                benevole.setNbMissionsEffectuees(0);
+                benevole.setCompetences(new ArrayList<>());
+                utilisateur = benevole;
+                break;
+            case FOURNISSEUR_STOCKAGE:
+                FournisseurStockage fs = new FournisseurStockage();
+                fs.setNomEntrepot("Entrepot " + req.getNom());
+                fs.setCapaciteTotale(1000.0f);
+                fs.setCapaciteDisponible(1000.0f);
+                fs.setAdresseEntrepot("");
+                utilisateur = fs;
+                break;
+            default:
+                utilisateur = new Utilisateur();
+        }
+
         utilisateur.setNom(req.getNom());
         utilisateur.setPrenom(req.getPrenom());
         utilisateur.setEmail(req.getEmail());
         utilisateur.setMotDePasse(req.getMotDePasse()); // stocké tel quel pour l'instant
         utilisateur.setTelephone(req.getTelephone());
         utilisateur.setRole(role);
-        utilisateur.setEstValide(false); // compte en attente de validation par l'admin
+        
+        // Par défaut, tous les rôles nécessitent validation SAUF l'ADMINISTRATEUR
+        if (role == RoleUtilisateur.ADMINISTRATEUR) {
+            utilisateur.setEstValide(true);
+        } else {
+            utilisateur.setEstValide(false);
+        }
 
         Utilisateur saved = utilisateurRepository.save(utilisateur);
 
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(ApiResponse.ok("Compte créé avec succès. En attente de validation.", saved));
+    }
+
+    /**
+     * POST /api/auth/login
+     * Authentifie un utilisateur et retourne ses détails.
+     */
+    @PostMapping("/login")
+    public ResponseEntity<ApiResponse<Utilisateur>> login(@RequestBody LoginRequest req) {
+        return utilisateurRepository.findByEmail(req.getEmail())
+                .map(user -> {
+                    if (!user.getMotDePasse().equals(req.getMotDePasse())) {
+                        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                                .body(ApiResponse.<Utilisateur>error("Mot de passe incorrect."));
+                    }
+                    if (!user.isEstValide() && user.getRole() != RoleUtilisateur.ADMINISTRATEUR) {
+                        return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                                .body(ApiResponse.<Utilisateur>error("Votre compte est en attente de validation par un administrateur."));
+                    }
+                    return ResponseEntity.ok(ApiResponse.ok("Connexion réussie.", user));
+                })
+                .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND)
+                        .body(ApiResponse.<Utilisateur>error("Aucun compte trouvé avec cet email.")));
     }
 }

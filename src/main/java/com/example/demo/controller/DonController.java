@@ -109,4 +109,10 @@ public class DonController {
         }).orElse(ResponseEntity.status(HttpStatus.NOT_FOUND)
                 .body(ApiResponse.error("Don introuvable avec l'id : " + id)));
     }
+
+    // GET /api/dons/donateur/{donateurId}
+    @GetMapping("/donateur/{donateurId}")
+    public ResponseEntity<ApiResponse<List<Don>>> getDonsByDonateur(@PathVariable Long donateurId) {
+        return ResponseEntity.ok(ApiResponse.ok(donRepository.findByDonateurId(donateurId)));
+    }
 }
