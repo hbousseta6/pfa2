@@ -4,6 +4,7 @@ import { AuthProvider, useAuth } from './services/AuthContext';
 // Composants
 import Navigation from './components/Navigation';
 import AiAssistant from './components/AiAssistant';
+import Header from './components/Header';
 
 // Pages
 import LoginPage from './pages/LoginPage';
@@ -32,39 +33,53 @@ function AppContent() {
 
   // Si connecté, afficher la barre de navigation, l'assistant IA et le contenu de la page
   return (
-    <>
+    <div className="app-container">
       <Navigation />
-      <AiAssistant />
-      <Routes>
-        <Route path="/" element={<Dashboard />} />
-        <Route path="/dons" element={<DonsPage />} />
-        <Route path="/beneficiaires" element={<BeneficiairesPage />} />
-        <Route path="/livreurs" element={<LivreursPage />} />
-        <Route path="/stocks" element={<StocksPage />} />
-        {user.role === 'ADMINISTRATEUR' && (
-          <>
-            <Route path="/utilisateurs" element={<UtilisateursPage />} />
-            <Route path="/demandes-admin" element={<DemandesAdminPage />} />
-            <Route path="/benevoles" element={<BenevolesPage />} />
-            <Route path="/donateurs" element={<DonateursPage />} />
-            <Route path="/fournisseurs-stockage" element={<FournisseursStockagePage />} />
-            <Route path="/collectes" element={<CollectesPage />} />
-            <Route path="/missions" element={<MissionsPage />} />
-          </>
-        )}
-        {user.role === 'BENEFICIAIRE' && (
-          <Route path="/demandes-dons" element={<DemandesBeneficiairePage />} />
-        )}
-        {user.role === 'LIVREUR' && (
-          <>
-            <Route path="/livraisons" element={<Dashboard />} />
-            <Route path="/collectes" element={<Dashboard />} />
-          </>
-        )}
-        {/* Fallback : toute URL inconnue → Dashboard */}
-        <Route path="*" element={<Dashboard />} />
-      </Routes>
-    </>
+      <div className="main-content">
+        <Header />
+        <AiAssistant />
+        <Routes>
+          <Route path="/" element={<Dashboard />} />
+          
+          {/* Routes accessibles selon le rôle */}
+          {(user.role === 'ADMINISTRATEUR' || user.role === 'DONATEUR' || user.role === 'BENEVOLE') && (
+            <Route path="/dons" element={<DonsPage />} />
+          )}
+          
+          {user.role === 'ADMINISTRATEUR' && (
+            <>
+              <Route path="/beneficiaires" element={<BeneficiairesPage />} />
+              <Route path="/livreurs" element={<LivreursPage />} />
+              <Route path="/utilisateurs" element={<UtilisateursPage />} />
+              <Route path="/demandes-admin" element={<DemandesAdminPage />} />
+              <Route path="/benevoles" element={<BenevolesPage />} />
+              <Route path="/donateurs" element={<DonateursPage />} />
+              <Route path="/fournisseurs-stockage" element={<FournisseursStockagePage />} />
+              <Route path="/collectes" element={<CollectesPage />} />
+              <Route path="/missions" element={<MissionsPage />} />
+            </>
+          )}
+
+          {(user.role === 'ADMINISTRATEUR' || user.role === 'FOURNISSEUR_STOCKAGE') && (
+            <Route path="/stocks" element={<StocksPage />} />
+          )}
+
+          {user.role === 'BENEFICIAIRE' && (
+            <Route path="/demandes-dons" element={<DemandesBeneficiairePage />} />
+          )}
+
+          {user.role === 'LIVREUR' && (
+            <>
+              <Route path="/livraisons" element={<Dashboard />} />
+              <Route path="/collectes" element={<Dashboard />} />
+            </>
+          )}
+
+          {/* Fallback : toute URL inconnue → Dashboard */}
+          <Route path="*" element={<Dashboard />} />
+        </Routes>
+      </div>
+    </div>
   );
 }
 

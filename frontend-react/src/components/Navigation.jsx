@@ -110,9 +110,6 @@ function Navigation() {
             <Link to="/demandes-dons" className={isActive("/demandes-dons")}>
               <span style={{ fontSize: '16px' }}>📝</span> Mes Demandes
             </Link>
-            <Link to="/stocks" className={isActive("/stocks")}>
-              <span style={{ fontSize: '16px' }}>📦</span> Stocks Disponibles
-            </Link>
           </>
         )}
 
@@ -135,59 +132,28 @@ function Navigation() {
         )}
       </div>
 
-      {/* Carte profil utilisateur et déconnexion en bas */}
+      {/* Déconnexion en bas */}
       <div style={{
         marginTop: 'auto',
         paddingTop: '16px',
-        borderTop: '1px solid var(--border-glass)',
+        borderTop: '1px solid rgba(255, 255, 255, 0.1)',
         width: '100%'
       }}>
-        <div style={{
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '12px',
-          padding: '4px 6px'
-        }}>
-          <div>
-            <div style={{
-              fontWeight: '700',
-              fontSize: '14px',
-              color: 'var(--text-primary)',
-              whiteSpace: 'nowrap',
-              overflow: 'hidden',
-              textOverflow: 'ellipsis'
-            }}>
-              👤 {user.prenom} {user.nom}
-            </div>
-            <div style={{
-              fontSize: '11px',
-              color: 'var(--text-secondary)',
-              marginTop: '2px',
-              whiteSpace: 'nowrap',
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-              marginBottom: '8px'
-            }}>
-              {user.email}
-            </div>
-            <span className={`badge ${getRoleBadge(user.role)}`} style={{ display: 'inline-block' }}>
-              {formatRoleLabel(user.role)}
-            </span>
-          </div>
-
-          <button 
-            onClick={logout} 
-            className="btn btn-red btn-sm"
-            style={{ 
-              width: '100%', 
-              justifyContent: 'center', 
-              gap: '6px',
-              fontWeight: '600'
-            }}
-          >
-            <span>🚪</span> Déconnexion
-          </button>
-        </div>
+        <button 
+          onClick={logout} 
+          className="btn btn-red btn-sm"
+          style={{ 
+            width: '100%', 
+            justifyContent: 'center', 
+            gap: '8px',
+            fontWeight: '700',
+            background: 'rgba(239, 68, 68, 0.15)',
+            border: '1px solid rgba(239, 68, 68, 0.3)',
+            color: '#fca5a5'
+          }}
+        >
+          <span>🚪</span> Déconnexion
+        </button>
       </div>
     </nav>
   );

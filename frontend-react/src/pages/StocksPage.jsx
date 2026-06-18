@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react'
 import { apiService } from '../services/api'
+import { useAuth } from '../services/AuthContext'
 
 function StocksPage() {
+  const { user } = useAuth()
   const [stocks, setStocks] = useState([])
   const [loading, setLoading] = useState(true)
   
@@ -111,9 +113,11 @@ function StocksPage() {
       <h1>Gestion des stocks</h1>
       <p className="subtitle">{stocks.length} catégorie(s) en stock</p>
 
-      <div className="toolbar">
-        <button className="btn btn-green" onClick={() => ouvrirModal()}>+ Ajouter un stock</button>
-      </div>
+      {(user?.role === 'ADMINISTRATEUR' || user?.role === 'FOURNISSEUR_STOCKAGE') && (
+        <div className="toolbar">
+          <button className="btn btn-green" onClick={() => ouvrirModal()}>+ Ajouter un stock</button>
+        </div>
+      )}
 
       <div className="cards-grid">
         {stocks.length === 0 ? (
@@ -151,10 +155,12 @@ function StocksPage() {
                     <div style={{height:"100%", width:`${Math.min(pct, 100)}%`, background:barColor, borderRadius:"99px", transition:"width 0.6s ease"}}></div>
                   </div>
                 </div>
-                <div className="item-card-actions">
-                  <button className="btn btn-white btn-sm" onClick={() => ouvrirModal(s.id)} style={{flex:1, justifyContent:"center"}}>Modifier</button>
-                  <button className="btn btn-red btn-sm" onClick={() => supprimer(s.id)}>Supprimer</button>
-                </div>
+                {(user?.role === 'ADMINISTRATEUR' || user?.role === 'FOURNISSEUR_STOCKAGE') && (
+                  <div className="item-card-actions">
+                    <button className="btn btn-white btn-sm" onClick={() => ouvrirModal(s.id)} style={{flex:1, justifyContent:"center"}}>Modifier</button>
+                    <button className="btn btn-red btn-sm" onClick={() => supprimer(s.id)}>Supprimer</button>
+                  </div>
+                )}
               </div>
             )
           })

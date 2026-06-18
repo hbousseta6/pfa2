@@ -106,7 +106,7 @@ function BenevoleDashboard() {
       {/* Title */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '20px', marginBottom: '24px' }}>
         <div>
-          <h1 style={{ fontSize: '28px', fontWeight: '800', background: 'linear-gradient(135deg, #10b981, #047857)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+          <h1>
             Espace Bénévole ({villeFiltre})
           </h1>
           <p className="subtitle">Consultez l'agenda de votre ville et portez assistance aux livreurs sur le terrain.</p>

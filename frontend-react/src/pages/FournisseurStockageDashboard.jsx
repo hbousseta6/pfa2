@@ -211,7 +211,7 @@ function FournisseurStockageDashboard() {
       {/* Title */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '20px', marginBottom: '24px' }}>
         <div>
-          <h1 style={{ fontSize: '28px', fontWeight: '800', background: 'linear-gradient(135deg, #0284c7, #0369a1)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+          <h1>
             Espace Stockage ({villeFiltre})
           </h1>
           <p className="subtitle">Pilotez les arrivées de dons, gérez les chambres froides et validez la qualité.</p>
@@ -413,43 +413,45 @@ function FournisseurStockageDashboard() {
                 Aucun stock disponible dans votre entrepôt. Ajoutez-en un pour commencer !
               </div>
             ) : (
-              <table style={{ width: '100%' }}>
-                <thead>
-                  <tr>
-                    <th>Catégorie</th>
-                    <th>Quantité</th>
-                    <th>Conservation</th>
-                    <th>Température</th>
-                    <th>Seuil Min</th>
-                    <th>Expiration</th>
-                    <th style={{ textAlign: 'right' }}>Actions</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {stocks.map(s => (
-                    <tr key={s.id}>
-                      <td><b>{s.categorie}</b></td>
-                      <td style={{ fontWeight: '700' }}>{s.quantite} {s.unite || 'kg'}</td>
-                      <td style={{ fontSize: '12.5px' }}>{s.conditionConservation || 'Ambiante'}</td>
-                      <td style={{ fontSize: '12.5px' }}>{s.temperatureRequise !== null ? `${s.temperatureRequise}°C` : '—'}</td>
-                      <td style={{ fontSize: '12.5px' }}>
-                        <span className={`badge ${s.quantite <= (s.seuilMinimum || 0) ? 'badge-red' : 'badge-gray'}`}>
-                          {s.seuilMinimum || 0} kg
-                        </span>
-                      </td>
-                      <td style={{ fontSize: '12.5px', color: 'var(--red)', fontWeight: 'bold' }}>
-                        {s.dateExpiration || '—'}
-                      </td>
-                      <td style={{ textAlign: 'right' }}>
-                        <div style={{ display: 'flex', gap: '6px', justifyContent: 'flex-end' }}>
-                          <button className="btn btn-white btn-sm" onClick={() => handleOpenStockModal(s)}>✏️</button>
-                          <button className="btn btn-red btn-sm" onClick={() => handleDeleteStock(s.id)}>🗑️</button>
-                        </div>
-                      </td>
+              <div style={{ overflowX: 'auto' }}>
+                <table style={{ width: '100%' }}>
+                  <thead>
+                    <tr>
+                      <th>Catégorie</th>
+                      <th>Quantité</th>
+                      <th>Conservation</th>
+                      <th>Température</th>
+                      <th>Seuil Min</th>
+                      <th>Expiration</th>
+                      <th style={{ textAlign: 'right' }}>Actions</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {stocks.map(s => (
+                      <tr key={s.id}>
+                        <td><b>{s.categorie}</b></td>
+                        <td style={{ fontWeight: '700' }}>{s.quantite} {s.unite || 'kg'}</td>
+                        <td style={{ fontSize: '12.5px' }}>{s.conditionConservation || 'Ambiante'}</td>
+                        <td style={{ fontSize: '12.5px' }}>{s.temperatureRequise !== null ? `${s.temperatureRequise}°C` : '—'}</td>
+                        <td style={{ fontSize: '12.5px' }}>
+                          <span className={`badge ${s.quantite <= (s.seuilMinimum || 0) ? 'badge-red' : 'badge-gray'}`}>
+                            {s.seuilMinimum || 0} kg
+                          </span>
+                        </td>
+                        <td style={{ fontSize: '12.5px', color: 'var(--red)', fontWeight: 'bold' }}>
+                          {s.dateExpiration || '—'}
+                        </td>
+                        <td style={{ textAlign: 'right' }}>
+                          <div style={{ display: 'flex', gap: '6px', justifyContent: 'flex-end' }}>
+                            <button className="btn btn-white btn-sm" onClick={() => handleOpenStockModal(s)}>✏️</button>
+                            <button className="btn btn-red btn-sm" onClick={() => handleDeleteStock(s.id)}>🗑️</button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             )}
           </div>
         </div>

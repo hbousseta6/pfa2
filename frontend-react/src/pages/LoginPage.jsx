@@ -79,224 +79,328 @@ function LoginPage() {
   return (
     <div style={{
       display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
       minHeight: '100vh',
       width: '100vw',
-      padding: '20px',
       position: 'fixed',
       top: 0,
       left: 0,
-      background: 'var(--bg-primary)',
+      background: 'var(--bg-cream)',
       zIndex: 1000,
-      overflowY: 'auto'
+      overflow: 'hidden'
     }}>
-      <div className="modal" style={{
-        display: 'block',
+      {/* Panneau gauche : Brand Info (Masqué sur mobile via CSS) */}
+      <div className="login-brand-panel" style={{
+        flex: '1.2',
+        background: 'var(--bg-dark-green)',
+        color: '#ffffff',
+        padding: '50px',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'space-between',
         position: 'relative',
-        maxWidth: '460px',
-        padding: '30px',
-        backdropFilter: 'blur(20px)',
-        border: '1px solid var(--border-glass)',
-        boxShadow: '0 20px 40px rgba(0,0,0,0.06)'
+        overflow: 'hidden'
+      }}>
+        {/* Cercles décoratifs pastel */}
+        <div style={{
+          position: 'absolute',
+          width: '350px',
+          height: '350px',
+          borderRadius: '50%',
+          background: 'rgba(184, 216, 192, 0.06)',
+          top: '-100px',
+          left: '-100px'
+        }} />
+        <div style={{
+          position: 'absolute',
+          width: '250px',
+          height: '250px',
+          borderRadius: '50%',
+          background: 'rgba(245, 230, 211, 0.04)',
+          bottom: '-50px',
+          right: '-50px'
+        }} />
+
+        <div style={{ position: 'relative', zIndex: 2 }}>
+          <h2 style={{
+            fontSize: '24px',
+            fontFamily: 'Outfit, sans-serif',
+            fontWeight: '900',
+            letterSpacing: '-0.8px',
+            color: '#ffffff'
+          }}>
+            Gestion<span style={{ color: 'var(--bg-beige)' }}>Dons</span>
+          </h2>
+        </div>
+
+        <div style={{ position: 'relative', zIndex: 2, margin: 'auto 0' }}>
+          <h1 style={{
+            fontSize: '38px',
+            fontFamily: 'Outfit, sans-serif',
+            fontWeight: '800',
+            lineHeight: '1.25',
+            color: '#ffffff',
+            marginBottom: '16px'
+          }}>
+            Luttons ensemble contre le <span style={{ color: 'var(--bg-beige)' }}>gaspillage</span>.
+          </h1>
+          <p style={{
+            color: 'rgba(255, 255, 255, 0.8)',
+            fontSize: '15px',
+            lineHeight: '1.6',
+            maxWidth: '440px',
+            marginBottom: '36px',
+            fontWeight: '500'
+          }}>
+            Une solution moderne reliant donateurs, livreurs, bénévoles et bénéficiaires pour optimiser et sécuriser l'aide alimentaire.
+          </p>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+              <span style={{ fontSize: '20px', background: 'rgba(255,255,255,0.08)', width: '42px', height: '42px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>🎁</span>
+              <div>
+                <h4 style={{ fontSize: '13.5px', fontWeight: '700', color: 'var(--bg-beige)' }}>Publication simplifiée</h4>
+                <p style={{ fontSize: '12px', color: 'rgba(255,255,255,0.65)' }}>Donateurs, publiez vos excédents en quelques clics.</p>
+              </div>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+              <span style={{ fontSize: '20px', background: 'rgba(255,255,255,0.08)', width: '42px', height: '42px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>🚚</span>
+              <div>
+                <h4 style={{ fontSize: '13.5px', fontWeight: '700', color: 'var(--bg-beige)' }}>Logistique Intelligente</h4>
+                <p style={{ fontSize: '12px', color: 'rgba(255,255,255,0.65)' }}>Planification de tournées et entraide de manutention.</p>
+              </div>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+              <span style={{ fontSize: '20px', background: 'rgba(255,255,255,0.08)', width: '42px', height: '42px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>🏢</span>
+              <div>
+                <h4 style={{ fontSize: '13.5px', fontWeight: '700', color: 'var(--bg-beige)' }}>Gestion froide & Alertes IA</h4>
+                <p style={{ fontSize: '12px', color: 'rgba(255,255,255,0.65)' }}>Contrôles stricts de DLC et alertes de conservation.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style={{ position: 'relative', zIndex: 2, fontSize: '12px', color: 'rgba(255, 255, 255, 0.4)', fontWeight: '500' }}>
+          Plateforme Solidaire © {new Date().getFullYear()} GestionDons.
+        </div>
+      </div>
+
+      {/* Panneau droit : Formulaires */}
+      <div style={{
+        flex: '1',
+        padding: '30px 20px',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
+        alignItems: 'center',
+        overflowY: 'auto'
       }}>
         
-        <div style={{ textAlign: 'center', marginBottom: '24px' }}>
-          <h2 style={{
-            fontSize: '28px',
-            fontWeight: '900',
-            color: 'var(--text-primary)',
-            letterSpacing: '-0.8px'
-          }}>
-            Gestion<span style={{ color: 'var(--accent)' }}>Dons</span>
-          </h2>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '13.5px', marginTop: '6px' }}>
-            {isLogin ? 'Connectez-vous à votre espace personnel' : 'Créez votre compte en quelques instants'}
-          </p>
-        </div>
-
-        {error && (
-          <div style={{
-            padding: '12px 16px',
-            backgroundColor: 'var(--red-bg)',
-            color: '#d46a6a',
-            border: '1px solid rgba(240, 142, 142, 0.2)',
-            borderRadius: 'var(--radius-sm)',
-            fontSize: '13px',
-            fontWeight: '500',
-            marginBottom: '20px',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px'
-          }}>
-            <span>⚠️</span> {error}
-          </div>
-        )}
-
-        {success && (
-          <div style={{
-            padding: '12px 16px',
-            backgroundColor: 'var(--green-bg)',
-            color: '#3ba876',
-            border: '1px solid rgba(110, 201, 159, 0.2)',
-            borderRadius: 'var(--radius-sm)',
-            fontSize: '13px',
-            fontWeight: '500',
-            marginBottom: '20px',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px'
-          }}>
-            <span>✅</span> {success}
-          </div>
-        )}
-
-        {isLogin ? (
-          <form onSubmit={handleLoginSubmit}>
-            <div className="form-group">
-              <label>Adresse Email</label>
-              <input
-                type="email"
-                placeholder="nom@exemple.com"
-                value={loginEmail}
-                onChange={(e) => setLoginEmail(e.target.value)}
-                required
-              />
-            </div>
-
-            <div className="form-group" style={{ marginBottom: '24px' }}>
-              <label>Mot de passe</label>
-              <input
-                type="password"
-                placeholder="••••••••"
-                value={loginPassword}
-                onChange={(e) => setLoginPassword(e.target.value)}
-                required
-              />
-            </div>
-
-            <button type="submit" className="btn btn-green" disabled={loading} style={{ width: '100%', padding: '12px' }}>
-              {loading ? 'Connexion...' : 'Se connecter'}
-            </button>
-          </form>
-        ) : (
-          <form onSubmit={handleRegisterSubmit}>
-            <div className="form-row">
-              <div className="form-group">
-                <label>Nom</label>
-                <input
-                  type="text"
-                  placeholder="Dupont"
-                  value={nom}
-                  onChange={(e) => setNom(e.target.value)}
-                  required
-                />
-              </div>
-              <div className="form-group">
-                <label>Prénom</label>
-                <input
-                  type="text"
-                  placeholder="Jean"
-                  value={prenom}
-                  onChange={(e) => setPrenom(e.target.value)}
-                  required
-                />
-              </div>
-            </div>
-
-            <div className="form-group">
-              <label>Adresse Email</label>
-              <input
-                type="email"
-                placeholder="jean.dupont@exemple.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-              />
-            </div>
-
-            <div className="form-group">
-              <label>Téléphone</label>
-              <input
-                type="tel"
-                placeholder="06 12 34 56 78"
-                value={telephone}
-                onChange={(e) => setTelephone(e.target.value)}
-                required
-              />
-            </div>
-
-            <div className="form-row">
-              <div className="form-group">
-                <label>Rôle souhaité</label>
-                <select value={role} onChange={(e) => setRole(e.target.value)} required>
-                  <option value="DONATEUR">Donateur (Faire des dons)</option>
-                  <option value="LIVREUR">Livreur (Collecte & livraison)</option>
-                  <option value="BENEFICIAIRE">Bénéficiaire (Recevoir)</option>
-                  <option value="BENEVOLE">Bénévole (Participer)</option>
-                  <option value="FOURNISSEUR_STOCKAGE">Fournisseur de Stockage</option>
-                </select>
-              </div>
-              <div className="form-group">
-                <label>Ville d'activité</label>
-                <input
-                  type="text"
-                  placeholder="Ex: Rabat, Casablanca..."
-                  value={ville}
-                  onChange={(e) => setVille(e.target.value)}
-                  required
-                />
-              </div>
-            </div>
-
-            <div className="form-group">
-              <label>Mot de passe</label>
-              <input
-                type="password"
-                placeholder="••••••••"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-              />
-            </div>
-
-            <button type="submit" className="btn btn-green" disabled={loading} style={{ width: '100%', padding: '12px', marginTop: '10px' }}>
-              {loading ? 'Création...' : 'Créer mon compte'}
-            </button>
-          </form>
-        )}
-
         <div style={{
-          textAlign: 'center',
-          marginTop: '20px',
-          paddingTop: '20px',
-          borderTop: '1px solid var(--border-glass)',
-          fontSize: '13px',
-          color: 'var(--text-secondary)'
+          width: '100%',
+          maxWidth: '440px',
+          background: '#ffffff',
+          borderRadius: 'var(--radius)',
+          border: '1px solid var(--border-glass)',
+          boxShadow: 'var(--shadow-hover)',
+          padding: '36px',
+          animation: 'modalIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1)'
         }}>
-          {isLogin ? (
-            <p>
-              Pas encore de compte ?{' '}
-              <span
-                onClick={() => { setIsLogin(false); setError(''); }}
-                style={{ color: 'var(--accent)', fontWeight: '600', cursor: 'pointer', textDecoration: 'underline' }}
-              >
-                Inscrivez-vous
-              </span>
+          
+          <div style={{ textAlign: 'center', marginBottom: '26px' }}>
+            <h2 style={{
+              fontSize: '24px',
+              fontFamily: 'Outfit, sans-serif',
+              fontWeight: '800',
+              color: 'var(--bg-dark-green)',
+              letterSpacing: '-0.5px'
+            }}>
+              {isLogin ? 'Ravi de vous revoir !' : 'Créez votre compte'}
+            </h2>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '13.5px', marginTop: '6px', fontWeight: '500' }}>
+              {isLogin ? 'Connectez-vous à votre espace personnel' : 'Rejoignez notre réseau de solidarité'}
             </p>
-          ) : (
-            <p>
-              Déjà inscrit ?{' '}
-              <span
-                onClick={() => { setIsLogin(true); setError(''); }}
-                style={{ color: 'var(--accent)', fontWeight: '600', cursor: 'pointer', textDecoration: 'underline' }}
-              >
-                Connectez-vous
-              </span>
-            </p>
-          )}
-        </div>
+          </div>
 
+          {error && (
+            <div className="badge-red" style={{
+              padding: '12px 16px',
+              borderRadius: 'var(--radius-sm)',
+              fontSize: '13px',
+              fontWeight: '600',
+              marginBottom: '20px',
+              width: '100%',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px'
+            }}>
+              {error}
+            </div>
+          )}
+
+          {success && (
+            <div className="badge-green" style={{
+              padding: '12px 16px',
+              borderRadius: 'var(--radius-sm)',
+              fontSize: '13px',
+              fontWeight: '600',
+              marginBottom: '20px',
+              width: '100%',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px'
+            }}>
+              {success}
+            </div>
+          )}
+
+          {isLogin ? (
+            <form onSubmit={handleLoginSubmit}>
+              <div className="form-group">
+                <label>Adresse Email</label>
+                <input
+                  type="email"
+                  placeholder="nom@exemple.com"
+                  value={loginEmail}
+                  onChange={(e) => setLoginEmail(e.target.value)}
+                  required
+                />
+              </div>
+
+              <div className="form-group" style={{ marginBottom: '24px' }}>
+                <label>Mot de passe</label>
+                <input
+                  type="password"
+                  placeholder="••••••••"
+                  value={loginPassword}
+                  onChange={(e) => setLoginPassword(e.target.value)}
+                  required
+                />
+              </div>
+
+              <button type="submit" className="btn btn-green" disabled={loading} style={{ width: '100%', padding: '12px' }}>
+                {loading ? 'Connexion...' : 'Se connecter'}
+              </button>
+            </form>
+          ) : (
+            <form onSubmit={handleRegisterSubmit}>
+              <div className="form-row">
+                <div className="form-group">
+                  <label>Nom</label>
+                  <input
+                    type="text"
+                    placeholder="Dupont"
+                    value={nom}
+                    onChange={(e) => setNom(e.target.value)}
+                    required
+                  />
+                </div>
+                <div className="form-group">
+                  <label>Prénom</label>
+                  <input
+                    type="text"
+                    placeholder="Jean"
+                    value={prenom}
+                    onChange={(e) => setPrenom(e.target.value)}
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="form-group">
+                <label>Adresse Email</label>
+                <input
+                  type="email"
+                  placeholder="jean.dupont@exemple.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                />
+              </div>
+
+              <div className="form-group">
+                <label>Téléphone</label>
+                <input
+                  type="tel"
+                  placeholder="06 12 34 56 78"
+                  value={telephone}
+                  onChange={(e) => setTelephone(e.target.value)}
+                  required
+                />
+              </div>
+
+              <div className="form-row">
+                <div className="form-group">
+                  <label>Rôle souhaité</label>
+                  <select value={role} onChange={(e) => setRole(e.target.value)} required style={{ fontSize: '13px' }}>
+                    <option value="DONATEUR">Donateur</option>
+                    <option value="LIVREUR">Livreur</option>
+                    <option value="BENEFICIAIRE">Bénéficiaire</option>
+                    <option value="BENEVOLE">Bénévole</option>
+                    <option value="FOURNISSEUR_STOCKAGE">Fournisseur de Stockage</option>
+                  </select>
+                </div>
+                <div className="form-group">
+                  <label>Ville d'activité</label>
+                  <input
+                    type="text"
+                    placeholder="Ex: Rabat, Casablanca..."
+                    value={ville}
+                    onChange={(e) => setVille(e.target.value)}
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="form-group" style={{ marginBottom: '20px' }}>
+                <label>Mot de passe</label>
+                <input
+                  type="password"
+                  placeholder="••••••••"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                />
+              </div>
+
+              <button type="submit" className="btn btn-green" disabled={loading} style={{ width: '100%', padding: '12px' }}>
+                {loading ? 'Création...' : 'Créer mon compte'}
+              </button>
+            </form>
+          )}
+
+          <div style={{
+            textAlign: 'center',
+            marginTop: '22px',
+            paddingTop: '20px',
+            borderTop: '1px solid var(--bg-soft-gray)',
+            fontSize: '13px',
+            color: 'var(--text-secondary)',
+            fontWeight: '600'
+          }}>
+            {isLogin ? (
+              <p>
+                Nouveau sur la plateforme ?{' '}
+                <span
+                  onClick={() => { setIsLogin(false); setError(''); }}
+                  style={{ color: 'var(--bg-dark-green)', fontWeight: '700', cursor: 'pointer', textDecoration: 'underline' }}
+                >
+                  Inscrivez-vous
+                </span>
+              </p>
+            ) : (
+              <p>
+                Déjà un compte ?{' '}
+                <span
+                  onClick={() => { setIsLogin(true); setError(''); }}
+                  style={{ color: 'var(--bg-dark-green)', fontWeight: '700', cursor: 'pointer', textDecoration: 'underline' }}
+                >
+                  Connectez-vous
+                </span>
+              </p>
+            )}
+          </div>
+
+        </div>
       </div>
     </div>
   );

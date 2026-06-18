@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react'
 import { apiService } from '../services/api'
+import { useAuth } from '../services/AuthContext'
 
 function DonsPage() {
+  const { user } = useAuth()
   const [dons, setDons] = useState([])
   const [tousLesDons, setTousLesDons] = useState([])
   const [loading, setLoading] = useState(true)
@@ -142,7 +144,8 @@ function DonsPage() {
       VALIDE: "badge-blue", 
       COLLECTE: "badge-orange", 
       DISTRIBUE: "badge-gray", 
-      ANNULE: "badge-red" 
+      ANNULE: "badge-red",
+      EN_STOCK: "badge-EN_STOCK"
     };
     const labels = { 
       PUBLIE: "Publié", 
@@ -151,7 +154,8 @@ function DonsPage() {
       VALIDE: "Validé", 
       COLLECTE: "Collecté", 
       DISTRIBUE: "Distribué", 
-      ANNULE: "Annulé" 
+      ANNULE: "Annulé",
+      EN_STOCK: "En Stock"
     };
     return <span className={`badge ${classes[statut] || "badge-gray"}`}>{labels[statut] || statut}</span>;
   }
@@ -202,10 +206,12 @@ function DonsPage() {
           <option value="DISTRIBUE">Distribué</option>
           <option value="ANNULE">Annulé</option>
         </select>
-        <button className="btn btn-green" onClick={() => ouvrirModal()}>
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" /></svg>
-          Nouveau don
-        </button>
+        {(user?.role === 'ADMINISTRATEUR' || user?.role === 'DONATEUR') && (
+          <button className="btn btn-green" onClick={() => ouvrirModal()}>
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" /></svg>
+            Nouveau don
+          </button>
+        )}
       </div>
 
       <div className="card">
@@ -216,13 +222,13 @@ function DonsPage() {
               <th>Quantité</th>
               <th>Ville</th>
               <th>Statut</th>
-              <th style={{ textAlign: 'right' }}>Actions</th>
+              {user?.role === 'ADMINISTRATEUR' && <th style={{ textAlign: 'right' }}>Actions</th>}
             </tr>
           </thead>
           <tbody>
             {dons.length === 0 ? (
               <tr>
-                <td colSpan="5">
+                <td colSpan={user?.role === 'ADMINISTRATEUR' ? 5 : 4}>
                   <div className="empty">
                     <svg className="empty-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style={{width: '60px', height: '60px', margin: '0 auto 16px', display: 'block'}}>
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
@@ -249,31 +255,35 @@ function DonsPage() {
                   </td>
                   <td>
                     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '6px' }}>
-                      <select
-                        value={don.statut}
-                        onChange={e => changerStatut(don.id, e.target.value)}
-                        style={{ fontSize: "12px", padding: "5px 10px", background: "var(--bg-secondary)", border: "1px solid var(--border-glass)", borderRadius: "6px", color: "var(--text-primary)", cursor: "pointer", outline: "none", boxShadow: "0 1px 2px rgba(0,0,0,0.02)" }}
-                      >
-                        <option value="EN_ATTENTE">En attente</option>
-                        <option value="PUBLIE">Publié</option>
-                        <option value="VALIDE">Validé (Accepté)</option>
-                        <option value="COLLECTE">Collecté</option>
-                        <option value="DISTRIBUE">Distribué</option>
-                        <option value="ANNULE">Annulé</option>
-                      </select>
+                      {user?.role === 'ADMINISTRATEUR' ? (
+                        <select
+                          value={don.statut}
+                          onChange={e => changerStatut(don.id, e.target.value)}
+                          style={{ fontSize: "12px", padding: "5px 10px", background: "var(--bg-secondary)", border: "1px solid var(--border-glass)", borderRadius: "6px", color: "var(--text-primary)", cursor: "pointer", outline: "none", boxShadow: "0 1px 2px rgba(0,0,0,0.02)" }}
+                        >
+                          <option value="EN_ATTENTE">En attente</option>
+                          <option value="PUBLIE">Publié</option>
+                          <option value="VALIDE">Validé (Accepté)</option>
+                          <option value="COLLECTE">Collecté</option>
+                          <option value="DISTRIBUE">Distribué</option>
+                          <option value="ANNULE">Annulé</option>
+                        </select>
+                      ) : null}
                       {badgeStatut(don.statut)}
                     </div>
                   </td>
-                  <td>
-                    <div style={{ display: "flex", gap: "6px", justifyContent: "flex-end" }}>
-                      <button className="btn btn-white btn-sm" onClick={() => ouvrirModal(don.id)} title="Modifier">
-                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="14" height="14"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
-                      </button>
-                      <button className="btn btn-red btn-sm" onClick={() => supprimer(don.id)} title="Supprimer">
-                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="14" height="14"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
-                      </button>
-                    </div>
-                  </td>
+                  {user?.role === 'ADMINISTRATEUR' && (
+                    <td>
+                      <div style={{ display: "flex", gap: "6px", justifyContent: "flex-end" }}>
+                        <button className="btn btn-white btn-sm" onClick={() => ouvrirModal(don.id)} title="Modifier">
+                          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="14" height="14"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
+                        </button>
+                        <button className="btn btn-red btn-sm" onClick={() => supprimer(don.id)} title="Supprimer">
+                          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="14" height="14"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                        </button>
+                      </div>
+                    </td>
+                  )}
                 </tr>
               ))
             )}
