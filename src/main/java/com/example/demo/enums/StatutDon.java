@@ -7,5 +7,8 @@ public enum StatutDon {
     EN_STOCK,
     DISTRIBUE,
     ANNULE,
-    EXPIRE
+    EXPIRE,
+    EN_ATTENTE,
+    ACCEPTE,
+    REFUSE
 }

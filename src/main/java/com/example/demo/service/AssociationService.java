@@ -4,7 +4,7 @@ import com.example.demo.enums.RoleUtilisateur;
 import com.example.demo.repository.AssociationRepository;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
-//import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
  
@@ -16,7 +16,7 @@ import java.util.List;
 public class AssociationService {
  
     private final AssociationRepository associationRepository;
-    //private final PasswordEncoder passwordEncoder;
+    private final PasswordEncoder passwordEncoder;
  
     public List<Association1> getAll() {
         return associationRepository.findAll();
@@ -37,7 +37,9 @@ public class AssociationService {
                 associationRepository.existsByNumeroAgrement(association.getNumeroAgrement())) {
             throw new IllegalArgumentException("Numéro d'agrément déjà enregistré");
         }
-        //association.setMotDePasse(passwordEncoder.encode(association.getMotDePasse()));
+        if (association.getMotDePasse() != null) {
+            association.setMotDePasse(passwordEncoder.encode(association.getMotDePasse()));
+        }
         association.setRole(RoleUtilisateur.ASSOCIATION);
         association.setEstValide(false);
         return associationRepository.save(association);

@@ -18,13 +18,34 @@ public class Utilisateur {
     @Enumerated(EnumType.STRING)
     private RoleUtilisateur role;
     private boolean estValide = false;
-    public boolean isEstValide() {
-    return estValide;
-}
+    private String ville;
 
-public void setEstValide(boolean estValide) {
-    this.estValide = estValide;
-}
+    @Transient
+    private String token;
+
+    public String getVille() {
+        return ville;
+    }
+
+    public void setVille(String ville) {
+        this.ville = ville;
+    }
+
+    public String getToken() {
+        return token;
+    }
+
+    public void setToken(String token) {
+        this.token = token;
+    }
+
+    public boolean isEstValide() {
+        return estValide;
+    }
+
+    public void setEstValide(boolean estValide) {
+        this.estValide = estValide;
+    }
 
     // Constructor required by JPA
     public Utilisateur() {

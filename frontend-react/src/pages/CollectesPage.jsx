@@ -18,6 +18,22 @@ function CollectesPage() {
 
   useEffect(() => {
     chargerCollectes()
+
+    const ws = new WebSocket("ws://localhost:8081/ws")
+    ws.onmessage = (event) => {
+      try {
+        const payload = JSON.parse(event.data)
+        if (payload.event === "COLLECTE_UPDATE") {
+          chargerCollectes()
+        }
+      } catch (e) {
+        if (event.data === "COLLECTE_UPDATE") {
+          chargerCollectes()
+        }
+      }
+    }
+    ws.onerror = (err) => console.error("WebSocket error:", err)
+    return () => ws.close()
   }, [])
 
   const chargerCollectes = async () => {

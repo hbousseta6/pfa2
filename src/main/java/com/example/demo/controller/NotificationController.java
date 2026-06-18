@@ -2,6 +2,7 @@ package com.example.demo.controller;
 import com.example.demo.dtos.ApiResponse;
 import com.example.demo.entity.Notification;
 import com.example.demo.repository.NotificationRepository;
+import com.example.demo.service.NotificationService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -12,6 +13,8 @@ import java.util.List;
 @RequiredArgsConstructor
 public class NotificationController {
     private final NotificationRepository notificationRepository;
+    private final NotificationService notificationService;
+
     // GET /api/notifications
     @GetMapping
     public ResponseEntity<ApiResponse<List<Notification>>> getAll() {
@@ -28,7 +31,11 @@ public class NotificationController {
     // POST /api/notifications
     @PostMapping
     public ResponseEntity<ApiResponse<Notification>> create(@RequestBody Notification notification) {
-        Notification saved = notificationRepository.save(notification);
+        Notification saved = notificationService.createNotification(
+                notification.getUtilisateurId(),
+                notification.getType(),
+                notification.getMessage()
+        );
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(ApiResponse.ok("Notification envoyée", saved));
     }
@@ -63,16 +70,18 @@ public class NotificationController {
     // PATCH /api/notifications/{id}/marquer-lue
     @PatchMapping("/{id}/marquer-lue")
     public ResponseEntity<ApiResponse<Notification>> marquerLue(@PathVariable Long id) {
-        return notificationRepository.findById(id).map(n -> {
-            n.setEstLue(true);
-            return ResponseEntity.ok(ApiResponse.ok("Notification marquée comme lue", notificationRepository.save(n)));
-        }).orElse(ResponseEntity.status(HttpStatus.NOT_FOUND)
-                .body(ApiResponse.error("Notification introuvable avec l'id : " + id)));
+        try {
+            Notification n = notificationService.marquerLue(id);
+            return ResponseEntity.ok(ApiResponse.ok("Notification marquée comme lue", n));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(ApiResponse.error(e.getMessage()));
+        }
     }
     // PATCH /api/notifications/utilisateur/{userId}/marquer-toutes-lues
     @PatchMapping("/utilisateur/{userId}/marquer-toutes-lues")
     public ResponseEntity<ApiResponse<Integer>> marquerToutesLues(@PathVariable Long userId) {
-        int updated = notificationRepository.marquerToutesLues(userId);
+        int updated = notificationService.marquerToutesLues(userId);
         return ResponseEntity.ok(ApiResponse.ok(updated + " notification(s) marquée(s) comme lues", updated));
     }
 }

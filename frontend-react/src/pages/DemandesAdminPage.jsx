@@ -14,6 +14,22 @@ function DemandesAdminPage() {
 
   useEffect(() => {
     chargerDemandes()
+
+    const ws = new WebSocket("ws://localhost:8081/ws")
+    ws.onmessage = (event) => {
+      try {
+        const payload = JSON.parse(event.data)
+        if (payload.event === "DEMANDE_UPDATE") {
+          chargerDemandes()
+        }
+      } catch (e) {
+        if (event.data === "DEMANDE_UPDATE") {
+          chargerDemandes()
+        }
+      }
+    }
+    ws.onerror = (err) => console.error("WebSocket error:", err)
+    return () => ws.close()
   }, [])
 
   useEffect(() => {
@@ -85,6 +101,8 @@ function DemandesAdminPage() {
     switch (statut) {
       case 'ACCEPTEE': return 'badge-green'
       case 'REFUSEE': return 'badge-red'
+      case 'EN_COURS': return 'badge-blue'
+      case 'LIVREE': return 'badge-gray'
       default: return 'badge-orange'
     }
   }
@@ -93,6 +111,8 @@ function DemandesAdminPage() {
     switch (statut) {
       case 'ACCEPTEE': return 'Acceptée'
       case 'REFUSEE': return 'Refusée'
+      case 'EN_COURS': return 'En cours de livraison'
+      case 'LIVREE': return 'Livrée'
       default: return 'En attente'
     }
   }

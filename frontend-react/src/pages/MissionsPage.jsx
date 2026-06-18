@@ -20,6 +20,22 @@ function MissionsPage() {
 
   useEffect(() => {
     chargerMissions()
+
+    const ws = new WebSocket("ws://localhost:8081/ws")
+    ws.onmessage = (event) => {
+      try {
+        const payload = JSON.parse(event.data)
+        if (payload.event === "MISSION_UPDATE") {
+          chargerMissions()
+        }
+      } catch (e) {
+        if (event.data === "MISSION_UPDATE") {
+          chargerMissions()
+        }
+      }
+    }
+    ws.onerror = (err) => console.error("WebSocket error:", err)
+    return () => ws.close()
   }, [])
 
   const chargerMissions = async () => {

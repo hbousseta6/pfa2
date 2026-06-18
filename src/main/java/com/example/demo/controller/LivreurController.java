@@ -62,6 +62,7 @@ public class LivreurController {
             l.setVehicule(details.getVehicule());
             l.setPermisCategorie(details.getPermisCategorie());
             l.setPositionActuelle(details.getPositionActuelle());
+            l.setVille(details.getVille());
             return ResponseEntity.ok(ApiResponse.ok("Livreur mis à jour", livreurRepository.save(l)));
         }).orElse(ResponseEntity.status(HttpStatus.NOT_FOUND)
                 .body(ApiResponse.error("Livreur introuvable avec l'id : " + id)));

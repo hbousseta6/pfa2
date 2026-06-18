@@ -7,6 +7,8 @@ import com.example.demo.entity.*;
 import com.example.demo.enums.RoleUtilisateur;
 import com.example.demo.repository.UtilisateurRepository;
 import lombok.RequiredArgsConstructor;
+import com.example.demo.config.JwtTokenProvider;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -15,10 +17,11 @@ import java.util.ArrayList;
 @RestController
 @RequestMapping("/api/auth")
 @RequiredArgsConstructor
-//@CrossOrigin(origins = "*")
 public class AuthController {
 
     private final UtilisateurRepository utilisateurRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final JwtTokenProvider jwtTokenProvider;
 
     /**
      * POST /api/auth/register
@@ -105,9 +108,10 @@ public class AuthController {
         utilisateur.setNom(req.getNom());
         utilisateur.setPrenom(req.getPrenom());
         utilisateur.setEmail(req.getEmail());
-        utilisateur.setMotDePasse(req.getMotDePasse()); // stocké tel quel pour l'instant
+        utilisateur.setMotDePasse(passwordEncoder.encode(req.getMotDePasse())); // Hachage BCrypt
         utilisateur.setTelephone(req.getTelephone());
         utilisateur.setRole(role);
+        utilisateur.setVille(req.getVille());
         
         // Par défaut, tous les rôles nécessitent validation SAUF l'ADMINISTRATEUR
         if (role == RoleUtilisateur.ADMINISTRATEUR) {
@@ -130,14 +134,22 @@ public class AuthController {
     public ResponseEntity<ApiResponse<Utilisateur>> login(@RequestBody LoginRequest req) {
         return utilisateurRepository.findByEmail(req.getEmail())
                 .map(user -> {
-                    if (!user.getMotDePasse().equals(req.getMotDePasse())) {
-                        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                                .body(ApiResponse.<Utilisateur>error("Mot de passe incorrect."));
+                    if (!passwordEncoder.matches(req.getMotDePasse(), user.getMotDePasse())) {
+                        // Fallback temporaire et migration automatique pour les anciens mots de passe en clair
+                        if (user.getMotDePasse().equals(req.getMotDePasse())) {
+                            user.setMotDePasse(passwordEncoder.encode(req.getMotDePasse()));
+                            utilisateurRepository.save(user);
+                        } else {
+                            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                                    .body(ApiResponse.<Utilisateur>error("Mot de passe incorrect."));
+                        }
                     }
                     if (!user.isEstValide() && user.getRole() != RoleUtilisateur.ADMINISTRATEUR) {
                         return ResponseEntity.status(HttpStatus.FORBIDDEN)
                                 .body(ApiResponse.<Utilisateur>error("Votre compte est en attente de validation par un administrateur."));
                     }
+                    String token = jwtTokenProvider.generateToken(user.getEmail(), user.getRole().name(), user.getId(), user.getNom(), user.getPrenom());
+                    user.setToken(token);
                     return ResponseEntity.ok(ApiResponse.ok("Connexion réussie.", user));
                 })
                 .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND)

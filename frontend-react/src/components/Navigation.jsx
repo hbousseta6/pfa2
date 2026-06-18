@@ -50,6 +50,15 @@ function Navigation() {
             <Link to="/utilisateurs" className={isActive("/utilisateurs")}>
               <span style={{ fontSize: '16px' }}>👥</span> Gestion Utilisateurs
             </Link>
+            <Link to="/benevoles" className={isActive("/benevoles")}>
+              <span style={{ fontSize: '16px' }}>🧡</span> Bénévoles
+            </Link>
+            <Link to="/donateurs" className={isActive("/donateurs")}>
+              <span style={{ fontSize: '16px' }}>🎁</span> Donateurs
+            </Link>
+            <Link to="/fournisseurs-stockage" className={isActive("/fournisseurs-stockage")}>
+              <span style={{ fontSize: '16px' }}>🏢</span> Partenaires Stockage
+            </Link>
             <Link to="/dons" className={isActive("/dons")}>
               <span style={{ fontSize: '16px' }}>🎁</span> Dons Alimentaires
             </Link>
@@ -66,7 +75,7 @@ function Navigation() {
               <span style={{ fontSize: '16px' }}>📅</span> Collectes
             </Link>
             <Link to="/missions" className={isActive("/missions")}>
-              <span style={{ fontSize: '16px' }}>🎯</span> Missions
+              <span style={{ fontSize: '16px' }}>🗂️</span> Missions
             </Link>
             <Link to="/stocks" className={isActive("/stocks")}>
               <span style={{ fontSize: '16px' }}>📦</span> Stocks
@@ -77,11 +86,11 @@ function Navigation() {
         {/* Liens spécifiques pour LIVREUR */}
         {user.role === 'LIVREUR' && (
           <>
-            <Link to="/collectes" className={isActive("/collectes")}>
-              <span style={{ fontSize: '16px' }}>📅</span> Mes Collectes
+            <Link to="/livraisons" className={isActive("/livraisons")}>
+              <span style={{ fontSize: '16px' }}>📦</span> Missions de Livraison
             </Link>
-            <Link to="/missions" className={isActive("/missions")}>
-              <span style={{ fontSize: '16px' }}>🎯</span> Mes Missions
+            <Link to="/collectes" className={isActive("/collectes")}>
+              <span style={{ fontSize: '16px' }}>🚛</span> Collectes
             </Link>
           </>
         )}
@@ -100,6 +109,27 @@ function Navigation() {
           <>
             <Link to="/demandes-dons" className={isActive("/demandes-dons")}>
               <span style={{ fontSize: '16px' }}>📝</span> Mes Demandes
+            </Link>
+            <Link to="/stocks" className={isActive("/stocks")}>
+              <span style={{ fontSize: '16px' }}>📦</span> Stocks Disponibles
+            </Link>
+          </>
+        )}
+
+        {/* Liens spécifiques pour FOURNISSEUR_STOCKAGE */}
+        {user.role === 'FOURNISSEUR_STOCKAGE' && (
+          <>
+            <Link to="/stocks" className={isActive("/stocks")}>
+              <span style={{ fontSize: '16px' }}>📦</span> Mes Stocks
+            </Link>
+          </>
+        )}
+
+        {/* Liens spécifiques pour BENEVOLE */}
+        {user.role === 'BENEVOLE' && (
+          <>
+            <Link to="/dons" className={isActive("/dons")}>
+              <span style={{ fontSize: '16px' }}>🎁</span> Dons en cours
             </Link>
           </>
         )}

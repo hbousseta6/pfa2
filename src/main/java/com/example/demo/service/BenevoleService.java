@@ -4,7 +4,7 @@ import com.example.demo.enums.RoleUtilisateur;
 import com.example.demo.repository.BenevoleRepository;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
-//import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
  
@@ -16,7 +16,7 @@ import java.util.List;
 public class BenevoleService {
  
     private final BenevoleRepository benevoleRepository;
-    //private final PasswordEncoder passwordEncoder;
+    private final PasswordEncoder passwordEncoder;
  
     public List<Benevole> getAll() {
         return benevoleRepository.findAll();
@@ -41,7 +41,9 @@ public class BenevoleService {
  
     @Transactional
     public Benevole inscrire(Benevole benevole) {
-        //benevole.setMotDePasse(passwordEncoder.encode(benevole.getMotDePasse()));
+        if (benevole.getMotDePasse() != null) {
+            benevole.setMotDePasse(passwordEncoder.encode(benevole.getMotDePasse()));
+        }
         benevole.setRole(RoleUtilisateur.BENEVOLE);
         benevole.setEstValide(false);
         benevole.setNbMissionsEffectuees(0);
@@ -62,6 +64,9 @@ public class BenevoleService {
     @Transactional
     public Benevole incrementerMissions(Long id) {
         Benevole b = getById(id);
+        if (b.getNbMissionsEffectuees() == null) {
+            b.setNbMissionsEffectuees(0);
+        }
         b.setNbMissionsEffectuees(b.getNbMissionsEffectuees() + 1);
         return benevoleRepository.save(b);
     }

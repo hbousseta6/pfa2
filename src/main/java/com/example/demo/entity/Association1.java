@@ -6,6 +6,8 @@ import lombok.*;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 @Entity
 @Table(name = "associations")
 @DiscriminatorValue("ASSOCIATION")
@@ -24,6 +26,7 @@ public class Association1 extends Utilisateur {
     private String zoneGeographique;
     private String Adresse;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "association", cascade = CascadeType.ALL)
     private List<Mission> missions = new ArrayList<>();
 

@@ -4,6 +4,9 @@ import { useAuth } from '../services/AuthContext';
 import AdminDashboard from './AdminDashboard';
 import LivreurDashboard from './LivreurDashboard';
 import DonateurDashboard from './DonateurDashboard';
+import BenevoleDashboard from './BenevoleDashboard';
+import FournisseurStockageDashboard from './FournisseurStockageDashboard';
+import DemandesBeneficiairePage from './DemandesBeneficiairePage';
 
 // Vue fallback pour les autres rôles (Bénévoles, Associations, etc.)
 function DefaultDashboardView() {
@@ -122,6 +125,14 @@ function Dashboard() {
       return <LivreurDashboard />;
     case 'DONATEUR':
       return <DonateurDashboard />;
+    case 'BENEVOLE':
+      return <BenevoleDashboard />;
+    case 'FOURNISSEUR_STOCKAGE':
+      return <FournisseurStockageDashboard />;
+    case 'BENEFICIAIRE':
+      return <DemandesBeneficiairePage />;
+    case 'ASSOCIATION':
+      return <DefaultDashboardView />;
     default:
       return <DefaultDashboardView />;
   }

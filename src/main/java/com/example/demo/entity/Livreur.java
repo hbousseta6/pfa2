@@ -22,6 +22,9 @@ public class Livreur extends Utilisateur {
     @Column(nullable = false)
     private Boolean disponible = true;
 
+    @Column(nullable = false)
+    private Integer nbMissionsEffectuees = 0;
+
     private String positionActuelle;
 
     private Float noteMoyenne;
@@ -36,11 +39,13 @@ public class Livreur extends Utilisateur {
         this.vehicule = vehicule;
         this.permisCategorie = permisCategorie;
         this.disponible = true;
+        this.nbMissionsEffectuees = 0;
     }
 
     @PrePersist
     public void prePersist() {
         if (missions == null) missions = new ArrayList<>();
         if (disponible == null) disponible = true;
+        if (nbMissionsEffectuees == null) nbMissionsEffectuees = 0;
     }
 }

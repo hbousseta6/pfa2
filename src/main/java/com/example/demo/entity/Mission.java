@@ -18,6 +18,7 @@ import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 @Entity
 @Table(name = "missions")
@@ -34,19 +35,35 @@ public class Mission {
     private String lieu;
     private Integer nbBenevoles;
 
-    @JsonIgnore
-    @OneToOne(fetch = FetchType.LAZY)
+    private String adresseDepart;
+    private String adresseArrivee;
+    private Double distanceKm;
+    private Double dureeEstimeeMinutes;
+    private Double latitudeDepart;
+    private Double longitudeDepart;
+    private Double latitudeArrivee;
+    private Double longitudeArrivee;
+    private String priorite = "MOYENNE";
+    private Boolean itineraireCalcule = true;
+
+    @OneToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "don_id")
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler", "stock"})
     private Don don;
 
-    @JsonIgnore
-    @ManyToOne(fetch = FetchType.LAZY)
+    @OneToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "demande_don_id")
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    private DemandeDon demandeDon;
+
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "livreur_id")
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler", "missions"})
     private Livreur livreur;
 
-    @JsonIgnore
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "association_id")
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler", "missions"})
     private Association1 association;
 
     @Enumerated(EnumType.STRING)
@@ -55,6 +72,36 @@ public class Mission {
     private LocalDateTime datePlanification;
     private LocalDateTime dateCollecte;
     private LocalDateTime dateLivraison;
+
+    public String getAdresseDepart() { return adresseDepart; }
+    public void setAdresseDepart(String adresseDepart) { this.adresseDepart = adresseDepart; }
+
+    public String getAdresseArrivee() { return adresseArrivee; }
+    public void setAdresseArrivee(String adresseArrivee) { this.adresseArrivee = adresseArrivee; }
+
+    public Double getDistanceKm() { return distanceKm; }
+    public void setDistanceKm(Double distanceKm) { this.distanceKm = distanceKm; }
+
+    public Double getDureeEstimeeMinutes() { return dureeEstimeeMinutes; }
+    public void setDureeEstimeeMinutes(Double dureeEstimeeMinutes) { this.dureeEstimeeMinutes = dureeEstimeeMinutes; }
+
+    public Double getLatitudeDepart() { return latitudeDepart; }
+    public void setLatitudeDepart(Double latitudeDepart) { this.latitudeDepart = latitudeDepart; }
+
+    public Double getLongitudeDepart() { return longitudeDepart; }
+    public void setLongitudeDepart(Double longitudeDepart) { this.longitudeDepart = longitudeDepart; }
+
+    public Double getLatitudeArrivee() { return latitudeArrivee; }
+    public void setLatitudeArrivee(Double latitudeArrivee) { this.latitudeArrivee = latitudeArrivee; }
+
+    public Double getLongitudeArrivee() { return longitudeArrivee; }
+    public void setLongitudeArrivee(Double longitudeArrivee) { this.longitudeArrivee = longitudeArrivee; }
+
+    public String getPriorite() { return priorite; }
+    public void setPriorite(String priorite) { this.priorite = priorite; }
+
+    public Boolean getItineraireCalcule() { return itineraireCalcule; }
+    public void setItineraireCalcule(Boolean itineraireCalcule) { this.itineraireCalcule = itineraireCalcule; }
 
     public Mission() {
     }
@@ -89,6 +136,10 @@ public class Mission {
 
     public Don getDon() {
         return don;
+    }
+
+    public DemandeDon getDemandeDon() {
+        return demandeDon;
     }
 
     public Livreur getLivreur() {
@@ -147,6 +198,10 @@ public class Mission {
         this.don = don;
     }
 
+    public void setDemandeDon(DemandeDon demandeDon) {
+        this.demandeDon = demandeDon;
+    }
+
     public void setLivreur(Livreur livreur) {
         this.livreur = livreur;
     }
@@ -169,5 +224,15 @@ public class Mission {
 
     public void setDateLivraison(LocalDateTime dateLivraison) {
         this.dateLivraison = dateLivraison;
+    }
+
+    private String incidentNotes;
+
+    public String getIncidentNotes() {
+        return incidentNotes;
+    }
+
+    public void setIncidentNotes(String incidentNotes) {
+        this.incidentNotes = incidentNotes;
     }
 }

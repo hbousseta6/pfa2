@@ -21,6 +21,22 @@ function DonsPage() {
 
   useEffect(() => {
     chargerDons()
+
+    const ws = new WebSocket("ws://localhost:8081/ws")
+    ws.onmessage = (event) => {
+      try {
+        const payload = JSON.parse(event.data)
+        if (payload.event === "DON_UPDATE") {
+          chargerDons()
+        }
+      } catch (e) {
+        if (event.data === "DON_UPDATE") {
+          chargerDons()
+        }
+      }
+    }
+    ws.onerror = (err) => console.error("WebSocket error:", err)
+    return () => ws.close()
   }, [])
 
   useEffect(() => {
@@ -119,8 +135,24 @@ function DonsPage() {
   }
 
   const badgeStatut = (statut) => {
-    const classes = { PUBLIE: "badge-green", VALIDE: "badge-blue", COLLECTE: "badge-orange", DISTRIBUE: "badge-gray", ANNULE: "badge-red" };
-    const labels = { PUBLIE: "Publié", VALIDE: "Validé", COLLECTE: "Collecté", DISTRIBUE: "Distribué", ANNULE: "Annulé" };
+    const classes = { 
+      PUBLIE: "badge-green", 
+      EN_ATTENTE: "badge-orange",
+      ACCEPTE: "badge-blue",
+      VALIDE: "badge-blue", 
+      COLLECTE: "badge-orange", 
+      DISTRIBUE: "badge-gray", 
+      ANNULE: "badge-red" 
+    };
+    const labels = { 
+      PUBLIE: "Publié", 
+      EN_ATTENTE: "En attente",
+      ACCEPTE: "Validé (Accepté)",
+      VALIDE: "Validé", 
+      COLLECTE: "Collecté", 
+      DISTRIBUE: "Distribué", 
+      ANNULE: "Annulé" 
+    };
     return <span className={`badge ${classes[statut] || "badge-gray"}`}>{labels[statut] || statut}</span>;
   }
 
@@ -222,8 +254,9 @@ function DonsPage() {
                         onChange={e => changerStatut(don.id, e.target.value)}
                         style={{ fontSize: "12px", padding: "5px 10px", background: "var(--bg-secondary)", border: "1px solid var(--border-glass)", borderRadius: "6px", color: "var(--text-primary)", cursor: "pointer", outline: "none", boxShadow: "0 1px 2px rgba(0,0,0,0.02)" }}
                       >
+                        <option value="EN_ATTENTE">En attente</option>
                         <option value="PUBLIE">Publié</option>
-                        <option value="VALIDE">Validé</option>
+                        <option value="VALIDE">Validé (Accepté)</option>
                         <option value="COLLECTE">Collecté</option>
                         <option value="DISTRIBUE">Distribué</option>
                         <option value="ANNULE">Annulé</option>
@@ -264,6 +297,10 @@ function DonsPage() {
                     <label>Catégorie *</label>
                     <select required value={formData.categorie} onChange={e => setFormData({ ...formData, categorie: e.target.value })}>
                       <option value="Nourriture">Nourriture</option>
+                      <option value="Frais">Frais (viande, poisson)</option>
+                      <option value="Légumes frais/secs">Légumes frais/secs</option>
+                      <option value="Fruits frais/secs">Fruits frais/secs</option>
+                      <option value="Nourriture (Autre)">Nourriture (Autre)</option>
                     </select>
                   </div>
                   <div className="form-group">
@@ -291,8 +328,8 @@ function DonsPage() {
                   <textarea rows="3" placeholder="Détails supplémentaires concernant ce don..." value={formData.description} onChange={e => setFormData({ ...formData, description: e.target.value })}></textarea>
                 </div>
                 <div className="form-group">
-                  <label>Date d'expiration (optionnel)</label>
-                  <input type="date" value={formData.dateExpiration} onChange={e => setFormData({ ...formData, dateExpiration: e.target.value })} />
+                  <label>Date d'expiration *</label>
+                  <input type="date" required value={formData.dateExpiration} onChange={e => setFormData({ ...formData, dateExpiration: e.target.value })} />
                 </div>
                 <div className="form-actions" style={{ marginTop: '24px' }}>
                   <button type="button" className="btn btn-white" onClick={fermerModal}>Annuler</button>

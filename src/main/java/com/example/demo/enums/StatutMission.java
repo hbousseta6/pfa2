@@ -4,5 +4,7 @@ public enum StatutMission {
     EN_COURS,
     TERMINEE,
     ANNULEE,
-    SUSPENDUE
+    SUSPENDUE,
+    DISPONIBLE,
+    ASSIGNEE
 }

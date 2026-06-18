@@ -50,6 +50,7 @@ public class StockController {
             s.setConditionConservation(details.getConditionConservation());
             s.setTemperatureRequise(details.getTemperatureRequise());
             s.setSeuilMinimum(details.getSeuilMinimum());
+            s.setDateExpiration(details.getDateExpiration());
             s.setDateMiseAJour(LocalDateTime.now());
             return ResponseEntity.ok(ApiResponse.ok("Stock mis à jour", stockRepository.save(s)));
         }).orElse(ResponseEntity.status(HttpStatus.NOT_FOUND)

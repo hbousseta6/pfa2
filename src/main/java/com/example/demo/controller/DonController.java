@@ -19,6 +19,8 @@ import com.example.demo.dtos.ApiResponse;
 import com.example.demo.entity.Don;
 import com.example.demo.enums.StatutDon;
 import com.example.demo.repository.DonRepository;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import com.example.demo.entity.Utilisateur;
 
 import lombok.RequiredArgsConstructor;
 //@CrossOrigin(origins = "http://localhost:5173")
@@ -27,29 +29,60 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class DonController {
 
+    private final com.example.demo.service.DonService donService;
     private final DonRepository donRepository;
 
     // GET /api/dons
     @GetMapping
     public ResponseEntity<ApiResponse<List<Don>>> getAllDons() {
-        return ResponseEntity.ok(ApiResponse.ok(donRepository.findAll()));
+        return ResponseEntity.ok(ApiResponse.ok(donService.getAll()));
     }
 
     // GET /api/dons/{id}
     @GetMapping("/{id}")
     public ResponseEntity<ApiResponse<Don>> getDonById(@PathVariable Long id) {
-        return donRepository.findById(id)
-                .map(don -> ResponseEntity.ok(ApiResponse.ok(don)))
-                .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND)
-                        .body(ApiResponse.error("Don introuvable avec l'id : " + id)));
+        try {
+            return ResponseEntity.ok(ApiResponse.ok(donService.getById(id)));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(ApiResponse.error(e.getMessage()));
+        }
+    }
+
+    // POST /api/dons/{id}/examiner
+    @PostMapping("/{id}/examiner")
+    public ResponseEntity<ApiResponse<Don>> examinerDon(
+            @PathVariable Long id,
+            @RequestParam boolean accepter,
+            @RequestParam(required = false) String raisonRefus) {
+        try {
+            Don don = donService.examinerDon(id, accepter, raisonRefus);
+            return ResponseEntity.ok(ApiResponse.ok("Don traité avec succès", don));
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body(ApiResponse.error(e.getMessage()));
+        }
     }
 
     // POST /api/dons
     @PostMapping
-    public ResponseEntity<ApiResponse<Don>> createDon(@RequestBody Don don) {
-        Don saved = donRepository.save(don);
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(ApiResponse.ok("Don créé", saved));
+    public ResponseEntity<ApiResponse<Don>> createDon(
+            @RequestBody Don don,
+            @AuthenticationPrincipal Utilisateur user) {
+        try {
+            if (user == null) {
+                return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                        .body(ApiResponse.error("Utilisateur non authentifié"));
+            }
+            Long donateurId = user.getId();
+            if (com.example.demo.enums.RoleUtilisateur.ADMINISTRATEUR.equals(user.getRole()) && don.getDonateur() != null) {
+                donateurId = don.getDonateur().getId();
+            }
+            Don saved = donService.publier(don, donateurId);
+            return ResponseEntity.status(HttpStatus.CREATED)
+                    .body(ApiResponse.ok("Don créé", saved));
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body(ApiResponse.error(e.getMessage()));
+        }
     }
 
     // PUT /api/dons/{id}
@@ -97,17 +130,13 @@ public class DonController {
     public ResponseEntity<ApiResponse<Don>> updateStatut(
             @PathVariable Long id,
             @RequestParam StatutDon statut) {
-
-        return donRepository.findById(id).map(don -> {
-
-            don.setStatut(statut);
-
-            Don updated = donRepository.save(don);
-
+        try {
+            Don updated = donService.changerStatut(id, statut);
             return ResponseEntity.ok(ApiResponse.ok("Statut du don mis à jour", updated));
-
-        }).orElse(ResponseEntity.status(HttpStatus.NOT_FOUND)
-                .body(ApiResponse.error("Don introuvable avec l'id : " + id)));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body(ApiResponse.error(e.getMessage()));
+        }
     }
 
     // GET /api/dons/donateur/{donateurId}

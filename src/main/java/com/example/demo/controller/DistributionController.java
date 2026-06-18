@@ -100,7 +100,7 @@ public class DistributionController {
     public ResponseEntity<ApiResponse<Distribution>> updateStatut(
             @PathVariable Long id, @RequestParam StatutDistribution statut) {
         return distributionRepository.findById(id).map(d -> {
-            d.setStatut(statut.name());
+            d.setStatut(statut);
             return ResponseEntity.ok(ApiResponse.ok("Statut mis à jour", distributionRepository.save(d)));
         }).orElse(ResponseEntity.status(HttpStatus.NOT_FOUND)
                 .body(ApiResponse.error("Distribution introuvable avec l'id : " + id)));

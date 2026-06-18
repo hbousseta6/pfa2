@@ -60,6 +60,7 @@ public class FournisseurStockageController {
             f.setCapaciteDisponible(details.getCapaciteDisponible());
             f.setAdresseEntrepot(details.getAdresseEntrepot());
             f.setTelephone(details.getTelephone());
+            f.setVille(details.getVille());
             return ResponseEntity.ok(ApiResponse.ok("Fournisseur mis à jour", fournisseurRepository.save(f)));
         }).orElse(ResponseEntity.status(HttpStatus.NOT_FOUND)
                 .body(ApiResponse.error("Fournisseur introuvable avec l'id : " + id)));

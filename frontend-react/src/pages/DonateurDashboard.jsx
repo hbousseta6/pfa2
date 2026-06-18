@@ -10,13 +10,14 @@ function DonateurDashboard() {
 
   // Form state
   const [titre, setTitre] = useState('');
-  const [categorie, setCategorie] = useState('Nourriture');
+  const [categorie, setCategorie] = useState('Légumes frais');
   const [quantite, setQuantite] = useState('');
   const [unite, setUnite] = useState('kg');
   const [description, setDescription] = useState('');
   const [localisation, setLocalisation] = useState('');
   const [adresseCollecte, setAdresseCollecte] = useState('');
   const [dateExpiration, setDateExpiration] = useState('');
+  const [creneauHoraire, setCreneauHoraire] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [successMsg, setSuccessMsg] = useState('');
 
@@ -36,6 +37,22 @@ function DonateurDashboard() {
 
   useEffect(() => {
     fetchDonations();
+
+    const ws = new WebSocket("ws://localhost:8081/ws");
+    ws.onmessage = (event) => {
+      try {
+        const payload = JSON.parse(event.data);
+        if (payload.event === "DON_UPDATE") {
+          fetchDonations();
+        }
+      } catch (e) {
+        if (event.data === "DON_UPDATE") {
+          fetchDonations();
+        }
+      }
+    };
+    ws.onerror = (err) => console.error("WebSocket error:", err);
+    return () => ws.close();
   }, [user.id]);
 
   const handleSubmit = async (e) => {
@@ -50,9 +67,10 @@ function DonateurDashboard() {
       quantite: Number(quantite),
       unite,
       description,
-      localisation: localisation || adresseCollecte,
+      localisation: adresseCollecte,
       adresseCollecte,
       ville: localisation,
+      creneauHoraire,
       dateExpiration: dateExpiration ? dateExpiration : null,
       statut: 'PUBLIE',
       donateur: { id: user.id }
@@ -67,6 +85,7 @@ function DonateurDashboard() {
       setDescription('');
       setAdresseCollecte('');
       setLocalisation('');
+      setCreneauHoraire('');
       setDateExpiration('');
       // Rafraîchir l'historique
       fetchDonations();
@@ -82,11 +101,26 @@ function DonateurDashboard() {
   const getStatusBadge = (statut) => {
     switch (statut) {
       case 'PUBLIE': return 'badge-green';
+      case 'EN_ATTENTE': return 'badge-orange';
+      case 'ACCEPTE': return 'badge-blue';
       case 'VALIDE': return 'badge-blue';
       case 'COLLECTE': return 'badge-orange';
       case 'DISTRIBUE': return 'badge-gray';
       case 'ANNULE': return 'badge-red';
       default: return 'badge-gray';
+    }
+  };
+
+  const getStatusLabel = (statut) => {
+    switch (statut) {
+      case 'PUBLIE': return 'Publié';
+      case 'EN_ATTENTE': return 'En attente';
+      case 'ACCEPTE': return 'Accepté';
+      case 'VALIDE': return 'Validé';
+      case 'COLLECTE': return 'Collecté';
+      case 'DISTRIBUE': return 'Distribué';
+      case 'ANNULE': return 'Annulé';
+      default: return statut;
     }
   };
 
@@ -153,11 +187,19 @@ function DonateurDashboard() {
               <div className="form-group">
                 <label>Catégorie *</label>
                 <select value={categorie} onChange={e => setCategorie(e.target.value)} required>
-                  <option value="Nourriture">Nourriture</option>
-                  <option value="Vêtements">Vêtements</option>
-                  <option value="Hygiène">Hygiène</option>
-                  <option value="Logistique">Logistique</option>
-                  <option value="Autres">Autres</option>
+                  <option value="Légumes frais">🥦 Légumes frais</option>
+                  <option value="Légumes secs">🫘 Légumes secs (lentilles, pois chiches...)</option>
+                  <option value="Fruits frais">🍎 Fruits frais</option>
+                  <option value="Fruits secs">🥜 Fruits secs (noix, dattes...)</option>
+                  <option value="Viande et poisson">🥩 Viande et poisson (froid requis)</option>
+                  <option value="Produits laitiers">🥛 Produits laitiers (lait, fromage...)</option>
+                  <option value="Pain et pâtisseries">🍞 Pain et pâtisseries</option>
+                  <option value="Conserves">🥫 Conserves (boîtes, bocaux...)</option>
+                  <option value="Céréales et féculents">🌾 Céréales et féculents (riz, pâtes, farine...)</option>
+                  <option value="Huile et condiments">🫙 Huile, sucre, sel et condiments</option>
+                  <option value="Boissons">🧃 Boissons (jus, eau...)</option>
+                  <option value="Repas préparé">🍱 Repas préparé / plat cuisiné</option>
+                  <option value="Autre alimentaire">🍽️ Autre aliment</option>
                 </select>
               </div>
 
@@ -175,10 +217,10 @@ function DonateurDashboard() {
 
             <div className="form-row">
               <div className="form-group">
-                <label>Quantité *</label>
+                <label>Quantité exacte *</label>
                 <input 
                   type="number" 
-                  min="1" 
+                  min="0.1" 
                   step="any"
                   placeholder="Ex: 10" 
                   value={quantite}
@@ -188,11 +230,12 @@ function DonateurDashboard() {
               </div>
 
               <div className="form-group">
-                <label>Date de péremption</label>
+                <label>Date de péremption *</label>
                 <input 
                   type="date" 
                   value={dateExpiration}
                   onChange={e => setDateExpiration(e.target.value)}
+                  required
                 />
               </div>
             </div>
@@ -208,15 +251,28 @@ function DonateurDashboard() {
               />
             </div>
 
-            <div className="form-group">
-              <label>Ville *</label>
-              <input 
-                type="text" 
-                placeholder="Ex: Paris, Casablanca..." 
-                value={localisation}
-                onChange={e => setLocalisation(e.target.value)}
-                required
-              />
+            <div className="form-row">
+              <div className="form-group">
+                <label>Ville *</label>
+                <input 
+                  type="text" 
+                  placeholder="Ex: Paris, Casablanca..." 
+                  value={localisation}
+                  onChange={e => setLocalisation(e.target.value)}
+                  required
+                />
+              </div>
+
+              <div className="form-group">
+                <label>Créneau horaire de récupération *</label>
+                <input 
+                  type="text" 
+                  placeholder="Ex: Lundi 14h-16h, Matinée de 8h à 12h..." 
+                  value={creneauHoraire}
+                  onChange={e => setCreneauHoraire(e.target.value)}
+                  required
+                />
+              </div>
             </div>
 
             <div className="form-group" style={{ marginBottom: '22px' }}>
@@ -267,13 +323,17 @@ function DonateurDashboard() {
                     <tr key={d.id}>
                       <td>
                         <div style={{ fontWeight: '700', color: 'var(--text-primary)' }}>{d.titre || `${d.categorie}`}</div>
-                        {d.description && <small style={{ color: 'var(--text-secondary)' }}>{d.description}</small>}
+                        <div style={{ fontSize: '12px', color: 'var(--accent)', marginTop: '2px' }}>🕒 Créneau : {d.creneauHoraire || '—'}</div>
+                        {d.description && <div style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>{d.description}</div>}
                       </td>
                       <td style={{ fontWeight: '600' }}>{d.quantite} {d.unite}</td>
-                      <td>{d.ville || d.localisation || '—'}</td>
+                      <td>
+                        <div><b>{d.ville || '—'}</b></div>
+                        <small style={{ color: 'var(--text-secondary)' }}>{d.adresseCollecte || d.localisation || '—'}</small>
+                      </td>
                       <td>
                         <span className={`badge ${getStatusBadge(d.statut)}`}>
-                          {d.statut}
+                          {getStatusLabel(d.statut)}
                         </span>
                       </td>
                     </tr>

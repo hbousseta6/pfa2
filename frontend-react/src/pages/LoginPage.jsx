@@ -16,6 +16,7 @@ function LoginPage() {
   const [password, setPassword] = useState('');
   const [telephone, setTelephone] = useState('');
   const [role, setRole] = useState('DONATEUR');
+  const [ville, setVille] = useState('Rabat');
   
   // Feedback states
   const [error, setError] = useState('');
@@ -48,7 +49,8 @@ function LoginPage() {
       email,
       motDePasse: password,
       telephone,
-      role
+      role,
+      ville
     };
 
     try {
@@ -60,6 +62,7 @@ function LoginPage() {
       setEmail('');
       setPassword('');
       setTelephone('');
+      setVille('Rabat');
       // Repasser sur connexion après 3s
       setTimeout(() => {
         setIsLogin(true);
@@ -231,20 +234,30 @@ function LoginPage() {
                   <option value="LIVREUR">Livreur (Collecte & livraison)</option>
                   <option value="BENEFICIAIRE">Bénéficiaire (Recevoir)</option>
                   <option value="BENEVOLE">Bénévole (Participer)</option>
-                  <option value="ASSOCIATION">Association</option>
                   <option value="FOURNISSEUR_STOCKAGE">Fournisseur de Stockage</option>
                 </select>
               </div>
               <div className="form-group">
-                <label>Mot de passe</label>
+                <label>Ville d'activité</label>
                 <input
-                  type="password"
-                  placeholder="••••••••"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
+                  type="text"
+                  placeholder="Ex: Rabat, Casablanca..."
+                  value={ville}
+                  onChange={(e) => setVille(e.target.value)}
                   required
                 />
               </div>
+            </div>
+
+            <div className="form-group">
+              <label>Mot de passe</label>
+              <input
+                type="password"
+                placeholder="••••••••"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+              />
             </div>
 
             <button type="submit" className="btn btn-green" disabled={loading} style={{ width: '100%', padding: '12px', marginTop: '10px' }}>

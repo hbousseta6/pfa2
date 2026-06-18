@@ -17,6 +17,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 @Entity
 @Table(name = "dons")
@@ -42,14 +43,15 @@ public class Don {
 
     private String adresseCollecte;
     private String ville;
+    private String creneauHoraire;
     @JsonIgnore
     @ManyToOne
 @JoinColumn(name = "stock_id")
 private Stock stock;
 
-    @JsonIgnore
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "donateur_id")
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler", "dons", "missions"})
     private Utilisateur donateur;
 
     private LocalDateTime dateCreation = LocalDateTime.now();
@@ -182,5 +184,21 @@ private Stock stock;
 
     public void setPhotos(String photos) {
         this.photos = photos;
+    }
+
+    public Stock getStock() {
+        return stock;
+    }
+
+    public void setStock(Stock stock) {
+        this.stock = stock;
+    }
+
+    public String getCreneauHoraire() {
+        return creneauHoraire;
+    }
+
+    public void setCreneauHoraire(String creneauHoraire) {
+        this.creneauHoraire = creneauHoraire;
     }
 }

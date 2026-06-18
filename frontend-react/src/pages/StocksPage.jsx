@@ -9,11 +9,33 @@ function StocksPage() {
   const [showModal, setShowModal] = useState(false)
   const [idEnCours, setIdEnCours] = useState(null)
   
-  const initialFormState = { categorie: 'Nourriture', quantite: '', seuilMinimum: '', conditionConservation: '' }
+  const initialFormState = { 
+    categorie: 'Frais', 
+    quantite: '', 
+    seuilMinimum: '', 
+    conditionConservation: '',
+    dateExpiration: ''
+  }
   const [formData, setFormData] = useState(initialFormState)
 
   useEffect(() => {
     chargerStocks()
+
+    const ws = new WebSocket("ws://localhost:8081/ws")
+    ws.onmessage = (event) => {
+      try {
+        const payload = JSON.parse(event.data)
+        if (payload.event === "STOCK_UPDATE") {
+          chargerStocks()
+        }
+      } catch (e) {
+        if (event.data === "STOCK_UPDATE") {
+          chargerStocks()
+        }
+      }
+    }
+    ws.onerror = (err) => console.error("WebSocket error:", err)
+    return () => ws.close()
   }, [])
 
   const chargerStocks = async () => {
@@ -37,7 +59,8 @@ function StocksPage() {
           categorie: s.categorie || '',
           quantite: s.quantite || '',
           seuilMinimum: s.seuilMinimum || '',
-          conditionConservation: s.conditionConservation || ''
+          conditionConservation: s.conditionConservation || '',
+          dateExpiration: s.dateExpiration || ''
         })
       }
     } else {
@@ -54,7 +77,8 @@ function StocksPage() {
     const data = {
       ...formData,
       quantite: Number(formData.quantite),
-      seuilMinimum: Number(formData.seuilMinimum) || null
+      seuilMinimum: Number(formData.seuilMinimum) || null,
+      dateExpiration: formData.dateExpiration
     }
 
     try {
@@ -113,6 +137,11 @@ function StocksPage() {
                     {isLow ? 'Stock bas' : 'OK'}
                   </span>
                 </div>
+                
+                <div style={{ margin: '8px 0', fontSize: '13px', color: 'var(--text-secondary)' }}>
+                  📅 <b>Expiration :</b> <span style={{ color: 'var(--red)', fontWeight: 'bold' }}>{s.dateExpiration || "Non spécifiée"}</span>
+                </div>
+
                 <div style={{marginBottom:"14px"}}>
                   <div style={{display:"flex", justifyContent:"space-between", fontSize:"13px", marginBottom:"6px"}}>
                     <span style={{fontWeight:700, color:"var(--text-primary)"}}>{qty} unités</span>
@@ -144,7 +173,14 @@ function StocksPage() {
                 <div className="form-group">
                   <label>Catégorie *</label>
                   <select required value={formData.categorie} onChange={e => setFormData({...formData, categorie: e.target.value})}>
-                    <option value="Nourriture">Nourriture</option>
+                    <option value="Frais">Frais (Laitages, desserts)</option>
+                    <option value="Viande & Poisson">Viande & Poisson</option>
+                    <option value="Fruits & Légumes">Fruits & Légumes</option>
+                    <option value="Épicerie Sucrée">Épicerie Sucrée</option>
+                    <option value="Épicerie Salée">Épicerie Salée</option>
+                    <option value="Sec">Sec (Conserves, pâtes)</option>
+                    <option value="Boissons">Boissons</option>
+                    <option value="Pain & Boulangerie">Pain & Boulangerie</option>
                   </select>
                 </div>
                 <div className="form-row">
@@ -157,9 +193,15 @@ function StocksPage() {
                     <input type="number" min="0" placeholder="Ex: 20" value={formData.seuilMinimum} onChange={e => setFormData({...formData, seuilMinimum: e.target.value})} />
                   </div>
                 </div>
-                <div className="form-group">
-                  <label>Condition de conservation</label>
-                  <input type="text" placeholder="Ex: Sec et frais" value={formData.conditionConservation} onChange={e => setFormData({...formData, conditionConservation: e.target.value})} />
+                <div className="form-row">
+                  <div className="form-group">
+                    <label>Date d'expiration *</label>
+                    <input type="date" required value={formData.dateExpiration} onChange={e => setFormData({...formData, dateExpiration: e.target.value})} />
+                  </div>
+                  <div className="form-group">
+                    <label>Condition de conservation</label>
+                    <input type="text" placeholder="Ex: Sec et frais" value={formData.conditionConservation} onChange={e => setFormData({...formData, conditionConservation: e.target.value})} />
+                  </div>
                 </div>
                 <div className="form-actions">
                   <button type="button" className="btn btn-white" onClick={fermerModal}>Annuler</button>

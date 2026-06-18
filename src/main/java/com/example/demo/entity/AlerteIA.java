@@ -37,7 +37,7 @@ public class AlerteIA {
     @Column(columnDefinition = "TEXT")
     private String recommandation;
 
-    @OneToOne(fetch = FetchType.LAZY)
+    @OneToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "don_id")
     private Don don;
 }

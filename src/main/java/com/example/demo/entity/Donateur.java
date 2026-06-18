@@ -14,6 +14,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 @Entity
 @Table(name = "donateurs")
 @DiscriminatorValue("DONATEUR")
@@ -27,6 +29,7 @@ public class Donateur extends Utilisateur {
     private String siret;
     private String adresse;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "donateur", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Don> dons = new ArrayList<>();
 

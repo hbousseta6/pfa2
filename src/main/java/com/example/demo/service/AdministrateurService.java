@@ -1,4 +1,5 @@
 package com.example.demo.service;
+
 import com.example.demo.entity.Administrateur1;
 import com.example.demo.entity.Utilisateur;
 import com.example.demo.enums.RoleUtilisateur;
@@ -6,7 +7,7 @@ import com.example.demo.repository.AdministrateurRepository1;
 import com.example.demo.repository.UtilisateurRepository;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
-//import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
  
@@ -19,8 +20,8 @@ public class AdministrateurService {
  
     private final AdministrateurRepository1 administrateurRepository;
     private final UtilisateurRepository utilisateurRepository;
-    //private final PasswordEncoder passwordEncoder;
-    //private final NotificationService notificationService;
+    private final PasswordEncoder passwordEncoder;
+    private final NotificationService notificationService;
  
     public List<Administrateur1> getAll() {
         return administrateurRepository.findAll();
@@ -37,7 +38,7 @@ public class AdministrateurService {
  
     @Transactional
     public Administrateur1 creer(Administrateur1 admin) {
-        //admin.setMotDePasse(passwordEncoder.encode(admin.getMotDePasse()));
+        admin.setMotDePasse(passwordEncoder.encode(admin.getMotDePasse()));
         admin.setRole(RoleUtilisateur.ADMINISTRATEUR);
         admin.setEstValide(true);
         return administrateurRepository.save(admin);
@@ -51,7 +52,27 @@ public class AdministrateurService {
         Utilisateur updated = utilisateurRepository.save(utilisateur);
  
         // Notifier l'utilisateur que son compte est validé
-        // notificationService.notifierValidationCompte(updated);
+        notificationService.createNotification(
+                userId,
+                "VALIDATION_COMPTE",
+                "Votre compte a été validé. Vous pouvez maintenant vous connecter."
+        );
+        return updated;
+    }
+
+    @Transactional
+    public Utilisateur bloquerCompte(Long userId) {
+        Utilisateur utilisateur = utilisateurRepository.findById(userId)
+                .orElseThrow(() -> new EntityNotFoundException("Utilisateur introuvable avec l'id : " + userId));
+        utilisateur.setEstValide(false);
+        Utilisateur updated = utilisateurRepository.save(utilisateur);
+
+        // Notifier l'utilisateur que son compte est bloqué/suspendu
+        notificationService.createNotification(
+                userId,
+                "SUSPENSION_COMPTE",
+                "Votre compte a été suspendu."
+        );
         return updated;
     }
  

@@ -4,6 +4,7 @@ import com.example.demo.entity.Administrateur1;
 import com.example.demo.entity.Utilisateur;
 import com.example.demo.repository.AdministrateurRepository1;
 import com.example.demo.repository.UtilisateurRepository;
+import com.example.demo.service.AdministrateurService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -18,6 +19,7 @@ public class AdministrateurController {
 
     private final AdministrateurRepository1 administrateurRepository;
     private final UtilisateurRepository utilisateurRepository;
+    private final AdministrateurService administrateurService;
 
     // GET /api/administrateurs
     @GetMapping
@@ -70,12 +72,13 @@ public class AdministrateurController {
     // PATCH /api/administrateurs/valider-compte/{userId}
     @PatchMapping("/valider-compte/{userId}")
     public ResponseEntity<ApiResponse<Utilisateur>> validerCompte(@PathVariable Long userId) {
-        return utilisateurRepository.findById(userId).map(u -> {
-            u.setEstValide(true);
-            Utilisateur updated = utilisateurRepository.save(u);
+        try {
+            Utilisateur updated = administrateurService.validerCompte(userId);
             return ResponseEntity.ok(ApiResponse.ok("Compte validé avec succès", updated));
-        }).orElse(ResponseEntity.status(HttpStatus.NOT_FOUND)
-                .body(ApiResponse.error("Utilisateur introuvable avec l'id : " + userId)));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(ApiResponse.error(e.getMessage()));
+        }
     }
 
     // GET /api/administrateurs/comptes-en-attente
@@ -110,12 +113,13 @@ public class AdministrateurController {
     // PATCH /api/administrateurs/bloquer-compte/{userId}
     @PatchMapping("/bloquer-compte/{userId}")
     public ResponseEntity<ApiResponse<Utilisateur>> bloquerCompte(@PathVariable Long userId) {
-        return utilisateurRepository.findById(userId).map(u -> {
-            u.setEstValide(false);
-            Utilisateur updated = utilisateurRepository.save(u);
+        try {
+            Utilisateur updated = administrateurService.bloquerCompte(userId);
             return ResponseEntity.ok(ApiResponse.ok("Compte bloqué/suspendu avec succès", updated));
-        }).orElse(ResponseEntity.status(HttpStatus.NOT_FOUND)
-                .body(ApiResponse.error("Utilisateur introuvable avec l'id : " + userId)));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(ApiResponse.error(e.getMessage()));
+        }
     }
 
     // DELETE /api/administrateurs/utilisateurs/{userId}

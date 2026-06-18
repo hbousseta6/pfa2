@@ -20,6 +20,12 @@ public class Stock {
     private Float temperatureRequise;
     private LocalDateTime dateMiseAJour;
     private Integer seuilMinimum;
+    private java.time.LocalDate dateExpiration;
+
+    private Float quantiteReservee = 0.0f;
+
+    @Enumerated(EnumType.STRING)
+    private com.example.demo.enums.StatutStock statut = com.example.demo.enums.StatutStock.DISPONIBLE;
 
     @JsonIgnore
     @ManyToOne(fetch = FetchType.LAZY)
@@ -29,6 +35,20 @@ public class Stock {
     @JsonIgnore
     @OneToMany(mappedBy = "stock", cascade = CascadeType.ALL)
     private List<Don> dons = new ArrayList<>();
+
+    public Float getQuantiteReservee() { 
+        return quantiteReservee != null ? quantiteReservee : 0.0f; 
+    }
+    public void setQuantiteReservee(Float quantiteReservee) { this.quantiteReservee = quantiteReservee; }
+
+    public com.example.demo.enums.StatutStock getStatut() { return statut; }
+    public void setStatut(com.example.demo.enums.StatutStock statut) { this.statut = statut; }
+
+    public Float getQuantiteDisponible() {
+        if (quantite == null) return 0.0f;
+        float reserved = quantiteReservee != null ? quantiteReservee : 0.0f;
+        return Math.max(0.0f, quantite - reserved);
+    }
 //@OneToMany(mappedBy = "stock")
 //private List<Don> dons;
     public Stock() {}
@@ -52,6 +72,7 @@ public class Stock {
     public Float getTemperatureRequise() { return temperatureRequise; }
     public LocalDateTime getDateMiseAJour() { return dateMiseAJour; }
     public Integer getSeuilMinimum() { return seuilMinimum; }
+    public java.time.LocalDate getDateExpiration() { return dateExpiration; }
     public FournisseurStockage getFournisseur() { return fournisseur; }
     public List<Don> getDons() { return dons; }
 
@@ -63,6 +84,7 @@ public class Stock {
     public void setTemperatureRequise(Float temperatureRequise) { this.temperatureRequise = temperatureRequise; }
     public void setDateMiseAJour(LocalDateTime dateMiseAJour) { this.dateMiseAJour = dateMiseAJour; }
     public void setSeuilMinimum(Integer seuilMinimum) { this.seuilMinimum = seuilMinimum; }
+    public void setDateExpiration(java.time.LocalDate dateExpiration) { this.dateExpiration = dateExpiration; }
     public void setFournisseur(FournisseurStockage fournisseur) { this.fournisseur = fournisseur; }
     public void setDons(List<Don> dons) { this.dons = dons; }
 
@@ -71,6 +93,7 @@ public class Stock {
         if (dateMiseAJour == null) dateMiseAJour = LocalDateTime.now();
         if (seuilMinimum == null) seuilMinimum = 0;
         if (dons == null) dons = new ArrayList<>();
+        if (quantiteReservee == null) quantiteReservee = 0.0f;
     }
 
     @PreUpdate

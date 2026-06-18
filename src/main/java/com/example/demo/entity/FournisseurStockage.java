@@ -4,6 +4,8 @@ import jakarta.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 @Entity
 @Table(name = "fournisseurs_stockage")
 public class FournisseurStockage extends Utilisateur {
@@ -13,6 +15,7 @@ public class FournisseurStockage extends Utilisateur {
     private Float capaciteDisponible;
     private String adresseEntrepot;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "fournisseur", cascade = CascadeType.ALL)
     private List<Stock> stocks = new ArrayList<>();
 

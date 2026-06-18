@@ -7,6 +7,7 @@ public class RegisterRequest {
     private String motDePasse;
     private String telephone;
     private String role; // valeur en String, ex: "DONATEUR"
+    private String ville;
 
     public RegisterRequest() {}
 
@@ -27,4 +28,7 @@ public class RegisterRequest {
 
     public String getRole()              { return role; }
     public void setRole(String role)     { this.role = role; }
+
+    public String getVille()             { return ville; }
+    public void setVille(String ville)   { this.ville = ville; }
 }

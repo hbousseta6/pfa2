@@ -4,7 +4,7 @@ import com.example.demo.enums.RoleUtilisateur;
 import com.example.demo.repository.FournisseurStockageRepository;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
-//import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
  
@@ -16,7 +16,7 @@ import java.util.List;
 public class FournisseurStockageService {
  
     private final FournisseurStockageRepository fournisseurRepository;
-    //private final PasswordEncoder passwordEncoder;
+    private final PasswordEncoder passwordEncoder;
  
     public List<FournisseurStockage> getAll() {
         return fournisseurRepository.findAll();
@@ -33,7 +33,9 @@ public class FournisseurStockageService {
  
     @Transactional
     public FournisseurStockage inscrire(FournisseurStockage fournisseur) {
-        //fournisseur.setMotDePasse(passwordEncoder.encode(fournisseur.getMotDePasse()));
+        if (fournisseur.getMotDePasse() != null) {
+            fournisseur.setMotDePasse(passwordEncoder.encode(fournisseur.getMotDePasse()));
+        }
         fournisseur.setRole(RoleUtilisateur.FOURNISSEUR_STOCKAGE);
         fournisseur.setEstValide(false);
         fournisseur.setCapaciteDisponible(fournisseur.getCapaciteTotale());

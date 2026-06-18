@@ -259,7 +259,6 @@ function UtilisateursPage() {
             <option value="LIVREUR">Livreurs</option>
             <option value="BENEFICIAIRE">Bénéficiaires</option>
             <option value="BENEVOLE">Bénévoles</option>
-            <option value="ASSOCIATION">Associations</option>
             <option value="FOURNISSEUR_STOCKAGE">Fournisseurs Stockage</option>
           </select>
         </div>
@@ -401,7 +400,6 @@ function UtilisateursPage() {
                       <option value="LIVREUR">Livreur</option>
                       <option value="BENEFICIAIRE">Bénéficiaire</option>
                       <option value="BENEVOLE">Bénévole</option>
-                      <option value="ASSOCIATION">Association</option>
                       <option value="FOURNISSEUR_STOCKAGE">Fournisseur Stockage</option>
                     </select>
                   </div>

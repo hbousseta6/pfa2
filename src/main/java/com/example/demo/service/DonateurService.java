@@ -4,7 +4,7 @@ import com.example.demo.enums.RoleUtilisateur;
 import com.example.demo.repository.DonateurRepository;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
-//import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
  
@@ -16,7 +16,7 @@ import java.util.List;
 public class DonateurService {
  
     private final DonateurRepository donateurRepository;
-    //private final PasswordEncoder passwordEncoder;
+    private final PasswordEncoder passwordEncoder;
  
     public List<Donateur> getAll() {
         return donateurRepository.findAll();
@@ -41,7 +41,9 @@ public class DonateurService {
         if (donateurRepository.findByEmail(donateur.getEmail()).isPresent()) {
             throw new IllegalArgumentException("Email déjà utilisé : " + donateur.getEmail());
         }
-        //donateur.setMotDePasse(passwordEncoder.encode(donateur.getMotDePasse()));
+        if (donateur.getMotDePasse() != null) {
+            donateur.setMotDePasse(passwordEncoder.encode(donateur.getMotDePasse()));
+        }
         donateur.setRole(RoleUtilisateur.DONATEUR);
         donateur.setEstValide(false);
         return donateurRepository.save(donateur);

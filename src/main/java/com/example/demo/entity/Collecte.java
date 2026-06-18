@@ -35,18 +35,26 @@ public class Collecte {
 
     private Float distanceKm;
 
-    @JsonIgnore
-    @OneToOne(fetch = FetchType.LAZY)
+    private String moyenTransportRequis;
+    
+    @Builder.Default
+    private Boolean qrCodeDonateurScanne = false;
+    
+    @Builder.Default
+    private Boolean qrCodeFournisseurScanne = false;
+    
+    @Builder.Default
+    private Boolean dlcValidees = false;
+
+    @OneToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "don_id", unique = true)
     private Don don;
 
-    @JsonIgnore
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "livreur_id")
     private Livreur livreur;
 
-    @JsonIgnore
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "association_id")
     private Association1 association;
 

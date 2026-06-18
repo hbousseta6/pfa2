@@ -4,7 +4,7 @@ import com.example.demo.enums.RoleUtilisateur;
 import com.example.demo.repository.LivreurRepository;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
-//import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
  
@@ -16,7 +16,7 @@ import java.util.List;
 public class LivreurService {
  
     private final LivreurRepository livreurRepository;
-    //private final PasswordEncoder passwordEncoder;
+    private final PasswordEncoder passwordEncoder;
  
     public List<Livreur> getAll() {
         return livreurRepository.findAll();
@@ -33,10 +33,13 @@ public class LivreurService {
  
     @Transactional
     public Livreur inscrire(Livreur livreur) {
-        // livreur.setMotDePasse(passwordEncoder.encode(livreur.getMotDePasse()));
+        if (livreur.getMotDePasse() != null) {
+            livreur.setMotDePasse(passwordEncoder.encode(livreur.getMotDePasse()));
+        }
         livreur.setRole(RoleUtilisateur.LIVREUR);
         livreur.setEstValide(false);
         livreur.setDisponible(true);
+        livreur.setNbMissionsEffectuees(0);
         return livreurRepository.save(livreur);
     }
  
@@ -72,6 +75,16 @@ public class LivreurService {
         }
         Livreur l = getById(id);
         l.setNoteMoyenne(note);
+        return livreurRepository.save(l);
+    }
+ 
+    @Transactional
+    public Livreur incrementerMissions(Long id) {
+        Livreur l = getById(id);
+        if (l.getNbMissionsEffectuees() == null) {
+            l.setNbMissionsEffectuees(0);
+        }
+        l.setNbMissionsEffectuees(l.getNbMissionsEffectuees() + 1);
         return livreurRepository.save(l);
     }
  

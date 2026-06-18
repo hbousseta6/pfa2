@@ -59,6 +59,7 @@ public class BenevoleController {
             b.setTelephone(details.getTelephone());
             b.setDisponibilite(details.getDisponibilite());
             b.setCompetences(details.getCompetences());
+            b.setVille(details.getVille());
             return ResponseEntity.ok(ApiResponse.ok("Bénévole mis à jour", benevoleRepository.save(b)));
         }).orElse(ResponseEntity.status(HttpStatus.NOT_FOUND)
                 .body(ApiResponse.error("Bénévole introuvable avec l'id : " + id)));

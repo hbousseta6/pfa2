@@ -2,11 +2,32 @@
 // URL de base du backend
 const API_URL = 'http://localhost:8081/api'
 
+const getHeaders = (hasBody = true) => {
+  const headers = {};
+  if (hasBody) {
+    headers['Content-Type'] = 'application/json';
+  }
+  const savedUser = localStorage.getItem('pfa_user');
+  if (savedUser) {
+    try {
+      const user = JSON.parse(savedUser);
+      if (user && user.token) {
+        headers['Authorization'] = `Bearer ${user.token}`;
+      }
+    } catch (e) {
+      console.error('Erreur lecture token du localStorage:', e);
+    }
+  }
+  return headers;
+}
+
 export const apiService = {
   // GET - Récupérer des données
   get: async (endpoint) => {
     try {
-      const response = await fetch(`${API_URL}${endpoint}`)
+      const response = await fetch(`${API_URL}${endpoint}`, {
+        headers: getHeaders(false)
+      })
       if (!response.ok) {
         throw new Error(`Erreur ${response.status}: ${response.statusText}`)
       }
@@ -23,9 +44,7 @@ export const apiService = {
     try {
       const response = await fetch(`${API_URL}${endpoint}`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
+        headers: getHeaders(true),
         body: JSON.stringify(body)
       })
 
@@ -47,9 +66,7 @@ export const apiService = {
     try {
       const response = await fetch(`${API_URL}${endpoint}`, {
         method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json'
-        },
+        headers: getHeaders(true),
         body: JSON.stringify(body)
       })
 
@@ -70,7 +87,8 @@ export const apiService = {
   delete: async (endpoint) => {
     try {
       const response = await fetch(`${API_URL}${endpoint}`, {
-        method: 'DELETE'
+        method: 'DELETE',
+        headers: getHeaders(false)
       })
 
       if (!response.ok) {
@@ -88,7 +106,8 @@ export const apiService = {
   patch: async (endpoint) => {
     try {
       const response = await fetch(`${API_URL}${endpoint}`, {
-        method: 'PATCH'
+        method: 'PATCH',
+        headers: getHeaders(false)
       })
 
       if (!response.ok) {

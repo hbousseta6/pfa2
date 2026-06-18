@@ -27,26 +27,57 @@ import lombok.RequiredArgsConstructor;
 public class MissionController {
 
     private final MissionRepository missionRepository;
+    private final com.example.demo.service.MissionService missionService;
 
     // GET /api/missions
     @GetMapping
     public ResponseEntity<ApiResponse<List<Mission>>> getAll() {
-        return ResponseEntity.ok(ApiResponse.ok(missionRepository.findAll()));
+        return ResponseEntity.ok(ApiResponse.ok(missionService.getAll()));
     }
 
     // GET /api/missions/{id}
     @GetMapping("/{id}")
     public ResponseEntity<ApiResponse<Mission>> getById(@PathVariable Long id) {
-        return missionRepository.findById(id)
-                .map(m -> ResponseEntity.ok(ApiResponse.ok(m)))
-                .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND)
-                        .body(ApiResponse.error("Mission introuvable avec l'id : " + id)));
+        try {
+            return ResponseEntity.ok(ApiResponse.ok(missionService.getById(id)));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(ApiResponse.error(e.getMessage()));
+        }
+    }
+
+    // GET /api/missions/disponibles
+    @GetMapping("/disponibles")
+    public ResponseEntity<ApiResponse<List<Mission>>> getDisponibles() {
+        return ResponseEntity.ok(ApiResponse.ok(missionService.getMissionsDisponibles()));
+    }
+
+    // POST /api/missions/{id}/accepter
+    @PostMapping("/{id}/accepter")
+    public ResponseEntity<ApiResponse<Mission>> accepter(@PathVariable Long id, @RequestParam Long livreurId) {
+        try {
+            Mission accepted = missionService.accepterMission(id, livreurId);
+            return ResponseEntity.ok(ApiResponse.ok("Mission acceptée avec succès", accepted));
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body(ApiResponse.error(e.getMessage()));
+        }
+    }
+
+    // POST /api/missions/{id}/terminer
+    @PostMapping("/{id}/terminer")
+    public ResponseEntity<ApiResponse<Mission>> terminer(@PathVariable Long id) {
+        try {
+            Mission finished = missionService.terminerMission(id);
+            return ResponseEntity.ok(ApiResponse.ok("Mission terminée avec succès", finished));
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body(ApiResponse.error(e.getMessage()));
+        }
     }
 
     // POST /api/missions
     @PostMapping
     public ResponseEntity<ApiResponse<Mission>> create(@RequestBody Mission mission) {
-        Mission saved = missionRepository.save(mission);
+        Mission saved = missionService.create(mission);
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(ApiResponse.ok("Mission créée", saved));
     }
@@ -120,21 +151,42 @@ public class MissionController {
         return ResponseEntity.ok(ApiResponse.ok(missionRepository.findByStatut(statut)));
     }
 
-    // PATCH /api/missions/{id}/statut?statut=PLANIFIEE
     @PatchMapping("/{id}/statut")
     public ResponseEntity<ApiResponse<Mission>> updateStatut(
             @PathVariable Long id,
             @RequestParam StatutMission statut
     ) {
-        return missionRepository.findById(id).map(m -> {
-
-            m.setStatut(statut);
-
-            Mission updated = missionRepository.save(m);
-
+        try {
+            Mission updated = missionService.changerStatut(id, statut);
             return ResponseEntity.ok(ApiResponse.ok("Statut mis à jour", updated));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body(ApiResponse.error(e.getMessage()));
+        }
+    }
 
-        }).orElse(ResponseEntity.status(HttpStatus.NOT_FOUND)
-                .body(ApiResponse.error("Mission introuvable avec l'id : " + id)));
+    // POST /api/missions/{id}/refuser
+    @PostMapping("/{id}/refuser")
+    public ResponseEntity<ApiResponse<Mission>> refuser(@PathVariable Long id) {
+        try {
+            Mission refused = missionService.refuserMission(id);
+            return ResponseEntity.ok(ApiResponse.ok("Mission refusée/libérée avec succès", refused));
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body(ApiResponse.error(e.getMessage()));
+        }
+    }
+
+    // POST /api/missions/{id}/signaler-probleme?notes=Retard
+    @PostMapping("/{id}/signaler-probleme")
+    public ResponseEntity<ApiResponse<Mission>> signalerProbleme(
+            @PathVariable Long id,
+            @RequestParam String notes
+    ) {
+        try {
+            Mission updated = missionService.signalerIncident(id, notes);
+            return ResponseEntity.ok(ApiResponse.ok("Problème signalé avec succès", updated));
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body(ApiResponse.error(e.getMessage()));
+        }
     }
 }

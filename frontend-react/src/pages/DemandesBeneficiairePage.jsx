@@ -8,6 +8,7 @@ function DemandesBeneficiairePage() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
+  const [availableStocks, setAvailableStocks] = useState([])
 
   // Modale
   const [showModal, setShowModal] = useState(false)
@@ -16,7 +17,7 @@ function DemandesBeneficiairePage() {
   const initialFormState = {
     titre: '',
     description: '',
-    categorie: 'Alimentation',
+    categorie: '',
     quantite: '',
     unite: 'kg',
     adresseLivraison: user?.adresse || ''
@@ -27,6 +28,22 @@ function DemandesBeneficiairePage() {
     if (user?.id) {
       chargerDemandes()
     }
+
+    const ws = new WebSocket("ws://localhost:8081/ws")
+    ws.onmessage = (event) => {
+      try {
+        const payload = JSON.parse(event.data)
+        if (payload.event === "DEMANDE_UPDATE") {
+          chargerDemandes()
+        }
+      } catch (e) {
+        if (event.data === "DEMANDE_UPDATE") {
+          chargerDemandes()
+        }
+      }
+    }
+    ws.onerror = (err) => console.error("WebSocket error:", err)
+    return () => ws.close()
   }, [user])
 
   const chargerDemandes = async () => {
@@ -42,13 +59,25 @@ function DemandesBeneficiairePage() {
     }
   }
 
-  const ouvrirModal = (demande = null) => {
+  const ouvrirModal = async (demande = null) => {
+    let stocks = [];
+    try {
+      const data = await apiService.get('/stocks');
+      stocks = (data || []).filter(s => {
+        const dispo = s.quantiteDisponible !== undefined ? s.quantiteDisponible : (s.quantite - (s.quantiteReservee || 0));
+        return dispo > 0;
+      });
+      setAvailableStocks(stocks);
+    } catch (err) {
+      console.error("Erreur chargement stocks disponibles:", err);
+    }
+
     if (demande) {
       setIdEnCours(demande.id)
       setFormData({
         titre: demande.titre || '',
         description: demande.description || '',
-        categorie: demande.categorie || 'Alimentation',
+        categorie: demande.categorie || '',
         quantite: demande.quantite || '',
         unite: demande.unite || 'kg',
         adresseLivraison: demande.adresseLivraison || ''
@@ -57,6 +86,8 @@ function DemandesBeneficiairePage() {
       setIdEnCours(null)
       setFormData({
         ...initialFormState,
+        categorie: stocks.length > 0 ? stocks[0].categorie : '',
+        unite: stocks.length > 0 ? (stocks[0].unite || 'kg') : 'kg',
         adresseLivraison: user?.adresse || ''
       })
     }
@@ -67,6 +98,20 @@ function DemandesBeneficiairePage() {
 
   const sauvegarder = async (e) => {
     e.preventDefault()
+    
+    // Valider la quantité par rapport au stock réel disponible
+    const selectedStock = availableStocks.find(s => s.categorie === formData.categorie);
+    if (selectedStock) {
+      const dispo = selectedStock.quantiteDisponible !== undefined ? selectedStock.quantiteDisponible : (selectedStock.quantite - (selectedStock.quantiteReservee || 0));
+      if (Number(formData.quantite) > dispo) {
+        setError(`La quantité demandée ne peut pas dépasser la quantité disponible en stock (${dispo} ${selectedStock.unite || 'kg'})`);
+        return;
+      }
+    } else if (availableStocks.length > 0) {
+      setError("Veuillez sélectionner un produit valide disponible en stock.");
+      return;
+    }
+
     const payload = {
       ...formData,
       quantite: Number(formData.quantite) || 0,
@@ -78,7 +123,7 @@ function DemandesBeneficiairePage() {
       setSuccess('')
       if (idEnCours === null) {
         await apiService.post('/demandes', payload)
-        showFeedback("Votre demande de don a été créée avec succès. Elle est en attente de validation.")
+        showFeedback("Votre demande de don a été créée avec succès et le stock correspondant est réservé.")
       } else {
         await apiService.put(`/demandes/${idEnCours}`, payload)
         showFeedback("Votre demande de don a été modifiée avec succès.")
@@ -112,6 +157,8 @@ function DemandesBeneficiairePage() {
     switch (statut) {
       case 'ACCEPTEE': return 'badge-green'
       case 'REFUSEE': return 'badge-red'
+      case 'EN_COURS': return 'badge-blue'
+      case 'LIVREE': return 'badge-gray'
       default: return 'badge-orange'
     }
   }
@@ -120,6 +167,8 @@ function DemandesBeneficiairePage() {
     switch (statut) {
       case 'ACCEPTEE': return 'Acceptée'
       case 'REFUSEE': return 'Refusée'
+      case 'EN_COURS': return 'En cours de livraison'
+      case 'LIVREE': return 'Livrée'
       default: return 'En attente'
     }
   }
@@ -251,18 +300,33 @@ function DemandesBeneficiairePage() {
 
                 <div className="form-row">
                   <div className="form-group">
-                    <label>Catégorie</label>
-                    <select 
-                      value={formData.categorie} 
-                      onChange={e => setFormData({ ...formData, categorie: e.target.value })}
-                    >
-                      <option>Alimentation</option>
-                      <option>Vêtements</option>
-                      <option>Hygiène</option>
-                      <option>Santé / Médicaments</option>
-                      <option>Fournitures scolaires</option>
-                      <option>Autre</option>
-                    </select>
+                    <label>Produit Disponible (Stock) *</label>
+                    {availableStocks.length === 0 ? (
+                      <div style={{ color: 'var(--red)', fontSize: '13px', marginTop: '6px' }}>
+                        ⚠️ Aucun produit en stock disponible pour le moment.
+                      </div>
+                    ) : (
+                      <select 
+                        value={formData.categorie} 
+                        onChange={e => {
+                          const selected = availableStocks.find(s => s.categorie === e.target.value);
+                          setFormData({ 
+                            ...formData, 
+                            categorie: e.target.value,
+                            unite: selected ? (selected.unite || 'kg') : 'kg'
+                          });
+                        }}
+                      >
+                        {availableStocks.map(s => {
+                          const dispo = s.quantiteDisponible !== undefined ? s.quantiteDisponible : (s.quantite - (s.quantiteReservee || 0));
+                          return (
+                            <option key={s.id} value={s.categorie}>
+                              {s.categorie} (Dispo: {dispo} {s.unite || 'kg'})
+                            </option>
+                          );
+                        })}
+                      </select>
+                    )}
                   </div>
                   <div className="form-row" style={{ gap: '6px' }}>
                     <div className="form-group">

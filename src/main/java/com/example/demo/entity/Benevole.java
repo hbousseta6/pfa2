@@ -17,6 +17,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 @Entity
 @Table(name = "benevoles")
 @DiscriminatorValue("BENEVOLE")
@@ -27,7 +29,7 @@ public class Benevole extends Utilisateur {
 
     private String disponibilite;
 
-    @ElementCollection
+    @ElementCollection(fetch = jakarta.persistence.FetchType.EAGER)
     @CollectionTable(name = "benevole_competences", joinColumns = @JoinColumn(name = "benevole_id"))
     @Column(name = "competence")
     private List<String> competences = new ArrayList<>();
@@ -35,6 +37,7 @@ public class Benevole extends Utilisateur {
     @Column(nullable = false)
     private Integer nbMissionsEffectuees = 0;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "benevole", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<AffectationMission> affectations = new ArrayList<>();
 
