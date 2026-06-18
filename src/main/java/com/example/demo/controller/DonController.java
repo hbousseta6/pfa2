@@ -90,39 +90,55 @@ public class DonController {
     public ResponseEntity<ApiResponse<Don>> updateDon(
             @PathVariable Long id,
             @RequestBody Don donDetails) {
-
-        return donRepository.findById(id).map(don -> {
-
-            don.setTitre(donDetails.getTitre());
-            don.setCategorie(donDetails.getCategorie());
-            don.setQuantite(donDetails.getQuantite());
-            don.setUnite(donDetails.getUnite());
-            don.setDescription(donDetails.getDescription());
-            don.setAdresseCollecte(donDetails.getAdresseCollecte());
-            don.setVille(donDetails.getVille());
-            don.setStatut(donDetails.getStatut());
-            don.setDonateur(donDetails.getDonateur());
-
-            Don updated = donRepository.save(don);
-
+        try {
+            Don updated = donService.update(id, donDetails);
             return ResponseEntity.ok(ApiResponse.ok("Don mis à jour", updated));
-
-        }).orElse(ResponseEntity.status(HttpStatus.NOT_FOUND)
-                .body(ApiResponse.error("Don introuvable avec l'id : " + id)));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body(ApiResponse.error(e.getMessage()));
+        }
     }
 
     // DELETE /api/dons/{id}
     @DeleteMapping("/{id}")
-    public ResponseEntity<ApiResponse<Void>> deleteDon(@PathVariable Long id) {
+    public ResponseEntity<ApiResponse<Void>> deleteDon(
+            @PathVariable Long id,
+            @AuthenticationPrincipal Utilisateur user) {
+        try {
+            if (user == null) {
+                return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                        .body(ApiResponse.error("Utilisateur non authentifié"));
+            }
 
-        if (!donRepository.existsById(id)) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body(ApiResponse.error("Don introuvable avec l'id : " + id));
+            Don don = donService.getById(id);
+
+            // Permettre la suppression si :
+            // 1. Admin
+            // 2. Le donateur lui-même
+            // 3. Le fournisseur de stockage si le don est associé à son stock
+            boolean authorized = false;
+            if (com.example.demo.enums.RoleUtilisateur.ADMINISTRATEUR.equals(user.getRole())) {
+                authorized = true;
+            } else if (com.example.demo.enums.RoleUtilisateur.DONATEUR.equals(user.getRole()) && 
+                       don.getDonateur() != null && don.getDonateur().getId().equals(user.getId())) {
+                authorized = true;
+            } else if (com.example.demo.enums.RoleUtilisateur.FOURNISSEUR_STOCKAGE.equals(user.getRole())) {
+                if (don.getStock() != null && don.getStock().getFournisseur() != null && 
+                    don.getStock().getFournisseur().getId().equals(user.getId())) {
+                    authorized = true;
+                }
+            }
+
+            if (!authorized) {
+                return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                        .body(ApiResponse.error("Vous n'êtes pas autorisé à supprimer ce don"));
+            }
+
+            donService.supprimer(id);
+            return ResponseEntity.ok(ApiResponse.ok("Don supprimé avec succès", null));
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body(ApiResponse.error(e.getMessage()));
         }
-
-        donRepository.deleteById(id);
-
-        return ResponseEntity.ok(ApiResponse.ok("Don supprimé", null));
     }
 
     // PATCH /api/dons/{id}/statut?statut=DISPONIBLE

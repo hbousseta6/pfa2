@@ -83,7 +83,23 @@ public class LogistiqueService {
             Don don = collecte.getDon();
             don.setStatut(StatutDon.EN_ATTENTE_COLLECTE);
             donRepository.save(don);
+            
+            // Notifier le donateur
+            if (don.getDonateur() != null) {
+                notificationService.createNotification(
+                        don.getDonateur().getId(),
+                        "DON_ATTRIBUE",
+                        "Votre don '" + don.getTitre() + "' a été attribué au livreur " + livreur.getPrenom() + " " + livreur.getNom() + "."
+                );
+            }
         }
+
+        // Notifier le livreur
+        notificationService.createNotification(
+                livreur.getId(),
+                "COLLECTE_ASSIGNEE",
+                "La collecte du don '" + (collecte.getDon() != null ? collecte.getDon().getTitre() : "don") + "' vous a été attribuée."
+        );
 
         return collecteRepository.save(collecte);
     }

@@ -168,7 +168,7 @@ function BenevoleDashboard() {
                   </div>
 
                   <div style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
-                    <div><b>Don à charger :</b> {req.collecte?.don?.categorie || 'Nourriture'} ({req.collecte?.don?.quantite} {req.collecte?.don?.unite})</div>
+                    <div><b>Don à charger :</b> {req.collecte?.don?.categorie || 'Produits de base'} ({req.collecte?.don?.quantite} {req.collecte?.don?.unite})</div>
                     <div><b>Lieu de collecte :</b> {req.collecte?.don?.adresseCollecte || req.collecte?.itineraire}</div>
                   </div>
 

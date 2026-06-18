@@ -473,8 +473,9 @@ public class GeminiChatService {
                 return Arrays.asList("DONATEUR", "FOURNISSEUR_STOCKAGE").contains(role);
             case "createDonation":
             case "updateDonation":
-            case "deleteDonation":
                 return "DONATEUR".equals(role);
+            case "deleteDonation":
+                return Arrays.asList("DONATEUR", "FOURNISSEUR_STOCKAGE").contains(role);
 
             case "getStocks":
             case "updateStock":
@@ -541,6 +542,38 @@ public class GeminiChatService {
                 "Tu dois obligatoirement prendre en compte ce contexte de page. Si l'utilisateur demande d'effectuer une action ou pose une question relative à cette page, " +
                 "priorise et propose en premier lieu des actions ou informations en rapport avec cette page. " +
                 "Tu es capable de remplacer la navigation manuelle en effectuant directement les actions via les outils. ";
+
+        base += "\n\n=== RÈGLES DE LA PLATEFORME (PROMPT SYSTÈME) ===\n" +
+                "1. CHAQUE UTILISATEUR POSSÈDE UN PROFIL AVEC UNE SECTION NOTIFICATIONS.\n" +
+                "Chaque utilisateur doit recevoir une notification lorsqu'un changement est effectué sur les éléments liés à son compte ou à son activité. " +
+                "Les notifications doivent apparaître dans la section \"Notifications\" du profil utilisateur.\n" +
+                "Types de changements à notifier :\n" +
+                "- Mise à jour d'un don\n" +
+                "- Suppression d'un don\n" +
+                "- Modification du stock alimentaire\n" +
+                "- Validation ou refus d'un don\n" +
+                "- Attribution d'un don à un bénéficiaire ou livreur\n" +
+                "\n" +
+                "2. FOURNISSEUR DE STOCK :\n" +
+                "Le fournisseur de stock (FOURNISSEUR_STOCKAGE) a le droit de :\n" +
+                "- Ajouter un stock (ajouterStock / createStock)\n" +
+                "- Modifier un stock (updateStock / updateQuantite)\n" +
+                "- Supprimer un stock (deleteStock)\n" +
+                "- Supprimer un don associé à son stock (deleteDonation)\n" +
+                "Toute suppression ou modification effectuée par le fournisseur doit générer une notification pour les utilisateurs concernés.\n" +
+                "\n" +
+                "3. RÈGLES ADMIN (CATÉGORIE : NOURRITURE) :\n" +
+                "L'administrateur (ADMINISTRATEUR) peut gérer les dons dans la catégorie \"nourriture\".\n" +
+                "Les types de nourriture à inclure et catégoriser dans la plateforme sont :\n" +
+                "- Produits de base : riz, pâtes, semoule, farine\n" +
+                "- Conserves : thon, sardines, légumes en conserve, haricots\n" +
+                "- Produits laitiers : lait, yaourt, fromage\n" +
+                "- Protéines : viande, poulet, œufs, poisson\n" +
+                "- Produits frais : fruits, légumes, salade\n" +
+                "- Boulangerie : pain, biscuits, viennoiseries\n" +
+                "- Produits divers : huile, sucre, sel, épices\n" +
+                "- Produits spécifiques : nourriture bébé, produits diététiques\n" +
+                "Lorsque tu catégorises ou gères des aliments, utilise strictement cette taxonomie de nourriture.\n\n";
 
         switch (role) {
             case "ADMINISTRATEUR":
@@ -616,7 +649,7 @@ public class GeminiChatService {
         // 12. createDonation
         ObjectNode createDonProps = objectMapper.createObjectNode();
         createDonProps.set("titre", objectMapper.createObjectNode().put("type", "string").put("description", "Title of the donation."));
-        createDonProps.set("categorie", objectMapper.createObjectNode().put("type", "string").put("description", "Category: Nourriture, Fruits, Viande, etc."));
+        createDonProps.set("categorie", objectMapper.createObjectNode().put("type", "string").put("description", "Category: Produits de base, Conserves, Produits laitiers, Protéines, Produits frais, Boulangerie, Produits divers, Produits spécifiques"));
         createDonProps.set("quantite", objectMapper.createObjectNode().put("type", "number").put("description", "Quantity of the donation."));
         createDonProps.set("unite", objectMapper.createObjectNode().put("type", "string").put("description", "Unit of measurement: KG, L, Unités, etc."));
         createDonProps.set("adresseCollecte", objectMapper.createObjectNode().put("type", "string").put("description", "Address where the donation is collected."));

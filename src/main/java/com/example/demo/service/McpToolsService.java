@@ -637,6 +637,7 @@ public class McpToolsService {
     }
 
     @Transactional
+    @Transactional
     public Map<String, Object> updateDonation(Long id, String statut, String titre, Float quantite) {
         Don don = donRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Don introuvable avec l'id : " + id));
@@ -651,16 +652,13 @@ public class McpToolsService {
         if (quantite != null) {
             don.setQuantite(quantite.doubleValue());
         }
-        Don saved = donRepository.save(don);
+        Don saved = donService.update(id, don);
         return mapDon(saved);
     }
 
     @Transactional
     public Map<String, Object> deleteDonation(Long id) {
-        if (!donRepository.existsById(id)) {
-            throw new IllegalArgumentException("Don introuvable avec l'id : " + id);
-        }
-        donRepository.deleteById(id);
+        donService.supprimer(id);
         Map<String, Object> result = new HashMap<>();
         result.put("success", true);
         result.put("message", "Don supprimé avec succès.");
@@ -683,25 +681,16 @@ public class McpToolsService {
     public Map<String, Object> updateStock(Long id, Float quantite, Integer seuilMinimum, String dateExpiration) {
         Stock stock = stockRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Stock introuvable avec l'id : " + id));
-        if (quantite != null) {
-            stock.setQuantite(quantite);
-        }
-        if (seuilMinimum != null) {
-            stock.setSeuilMinimum(seuilMinimum);
-        }
-        if (dateExpiration != null && !dateExpiration.trim().isEmpty()) {
-            stock.setDateExpiration(java.time.LocalDate.parse(dateExpiration));
-        }
-        stock.setDateMiseAJour(LocalDateTime.now());
-        Stock saved = stockRepository.save(stock);
-        if (saved.getFournisseur() != null) {
-            FournisseurStockage fs = saved.getFournisseur();
-            List<Stock> stocksFournisseur = stockRepository.findByFournisseurId(fs.getId());
-            double totalQuantite = stocksFournisseur.stream().mapToDouble(Stock::getQuantite).sum();
-            float dispo = (fs.getCapaciteTotale() != null ? fs.getCapaciteTotale() : 0.0f) - (float) totalQuantite;
-            fs.setCapaciteDisponible(Math.max(0.0f, dispo));
-            fournisseurStockageRepository.save(fs);
-        }
+        Stock details = new Stock();
+        details.setCategorie(stock.getCategorie());
+        details.setQuantite(quantite != null ? quantite : stock.getQuantite());
+        details.setSeuilMinimum(seuilMinimum != null ? seuilMinimum : stock.getSeuilMinimum());
+        details.setDateExpiration(dateExpiration != null && !dateExpiration.trim().isEmpty() ? 
+                java.time.LocalDate.parse(dateExpiration) : stock.getDateExpiration());
+        details.setConditionConservation(stock.getConditionConservation());
+        details.setTemperatureRequise(stock.getTemperatureRequise());
+        
+        Stock saved = stockService.updateStock(id, details);
         return mapStock(saved);
     }
 

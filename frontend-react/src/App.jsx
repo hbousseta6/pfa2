@@ -8,6 +8,7 @@ import Header from './components/Header';
 
 // Pages
 import LoginPage from './pages/LoginPage';
+import ProfilePage from './pages/ProfilePage';
 import Dashboard from './pages/Dashboard';
 import DonsPage from './pages/DonsPage';
 import BeneficiairesPage from './pages/BeneficiairesPage';
@@ -40,6 +41,7 @@ function AppContent() {
         <AiAssistant />
         <Routes>
           <Route path="/" element={<Dashboard />} />
+          <Route path="/profil" element={<ProfilePage />} />
           
           {/* Routes accessibles selon le rôle */}
           {(user.role === 'ADMINISTRATEUR' || user.role === 'DONATEUR' || user.role === 'BENEVOLE') && (

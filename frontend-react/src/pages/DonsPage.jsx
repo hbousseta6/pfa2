@@ -17,7 +17,7 @@ function DonsPage() {
   const [idEnCours, setIdEnCours] = useState(null)
 
   const initialFormState = {
-    categorie: 'Nourriture', unite: 'kg', quantite: '', localisation: '', description: '', dateExpiration: ''
+    categorie: 'Produits de base', unite: 'kg', quantite: '', localisation: '', description: '', dateExpiration: ''
   }
   const [formData, setFormData] = useState(initialFormState)
 
@@ -306,11 +306,14 @@ function DonsPage() {
                   <div className="form-group">
                     <label>Catégorie *</label>
                     <select required value={formData.categorie} onChange={e => setFormData({ ...formData, categorie: e.target.value })}>
-                      <option value="Nourriture">Nourriture</option>
-                      <option value="Frais">Frais (viande, poisson)</option>
-                      <option value="Légumes frais/secs">Légumes frais/secs</option>
-                      <option value="Fruits frais/secs">Fruits frais/secs</option>
-                      <option value="Nourriture (Autre)">Nourriture (Autre)</option>
+                      <option value="Produits de base">Produits de base</option>
+                      <option value="Conserves">Conserves</option>
+                      <option value="Produits laitiers">Produits laitiers</option>
+                      <option value="Protéines">Protéines</option>
+                      <option value="Produits frais">Produits frais</option>
+                      <option value="Boulangerie">Boulangerie</option>
+                      <option value="Produits divers">Produits divers</option>
+                      <option value="Produits spécifiques">Produits spécifiques</option>
                     </select>
                   </div>
                   <div className="form-group">

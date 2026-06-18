@@ -10,7 +10,7 @@ function DonateurDashboard() {
 
   // Form state
   const [titre, setTitre] = useState('');
-  const [categorie, setCategorie] = useState('Légumes frais');
+  const [categorie, setCategorie] = useState('Produits de base');
   const [quantite, setQuantite] = useState('');
   const [unite, setUnite] = useState('kg');
   const [description, setDescription] = useState('');
@@ -187,19 +187,14 @@ function DonateurDashboard() {
               <div className="form-group">
                 <label>Catégorie *</label>
                 <select value={categorie} onChange={e => setCategorie(e.target.value)} required>
-                  <option value="Légumes frais"> Légumes frais</option>
-                  <option value="Légumes secs"> Légumes secs (lentilles, pois chiches...)</option>
-                  <option value="Fruits frais"> Fruits frais</option>
-                  <option value="Fruits secs"> Fruits secs (noix, dattes...)</option>
-                  <option value="Viande et poisson"> Viande et poisson (froid requis)</option>
-                  <option value="Produits laitiers"> Produits laitiers (lait, fromage...)</option>
-                  <option value="Pain et pâtisseries"> Pain et pâtisseries</option>
-                  <option value="Conserves"> Conserves (boîtes, bocaux...)</option>
-                  <option value="Céréales et féculents"> Céréales et féculents (riz, pâtes, farine...)</option>
-                  <option value="Huile et condiments"> Huile, sucre, sel et condiments</option>
-                  <option value="Boissons"> Boissons (jus, eau...)</option>
-                  <option value="Repas préparé"> Repas préparé / plat cuisiné</option>
-                  <option value="Autre alimentaire"> Autre aliment</option>
+                  <option value="Produits de base">Produits de base (riz, pâtes, farine...)</option>
+                  <option value="Conserves">Conserves (thon, sardines, légumes...)</option>
+                  <option value="Produits laitiers">Produits laitiers (lait, yaourt, fromage...)</option>
+                  <option value="Protéines">Protéines (viande, poulet, poisson, œufs...)</option>
+                  <option value="Produits frais">Produits frais (fruits, légumes, salade...)</option>
+                  <option value="Boulangerie">Boulangerie (pain, biscuits...)</option>
+                  <option value="Produits divers">Produits divers (huile, sucre, sel, épices...)</option>
+                  <option value="Produits spécifiques">Produits spécifiques (nourriture bébé...)</option>
                 </select>
               </div>
 

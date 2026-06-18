@@ -12,7 +12,7 @@ function StocksPage() {
   const [idEnCours, setIdEnCours] = useState(null)
   
   const initialFormState = { 
-    categorie: 'Frais', 
+    categorie: 'Produits de base', 
     quantite: '', 
     seuilMinimum: '', 
     conditionConservation: '',
@@ -179,14 +179,14 @@ function StocksPage() {
                 <div className="form-group">
                   <label>Catégorie *</label>
                   <select required value={formData.categorie} onChange={e => setFormData({...formData, categorie: e.target.value})}>
-                    <option value="Frais">Frais (Laitages, desserts)</option>
-                    <option value="Viande & Poisson">Viande & Poisson</option>
-                    <option value="Fruits & Légumes">Fruits & Légumes</option>
-                    <option value="Épicerie Sucrée">Épicerie Sucrée</option>
-                    <option value="Épicerie Salée">Épicerie Salée</option>
-                    <option value="Sec">Sec (Conserves, pâtes)</option>
-                    <option value="Boissons">Boissons</option>
-                    <option value="Pain & Boulangerie">Pain & Boulangerie</option>
+                    <option value="Produits de base">Produits de base</option>
+                    <option value="Conserves">Conserves</option>
+                    <option value="Produits laitiers">Produits laitiers</option>
+                    <option value="Protéines">Protéines</option>
+                    <option value="Produits frais">Produits frais</option>
+                    <option value="Boulangerie">Boulangerie</option>
+                    <option value="Produits divers">Produits divers</option>
+                    <option value="Produits spécifiques">Produits spécifiques</option>
                   </select>
                 </div>
                 <div className="form-row">

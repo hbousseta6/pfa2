@@ -22,7 +22,7 @@ function FournisseurStockageDashboard() {
   const [selectedStockId, setSelectedStockId] = useState(null);
   
   const initialStockForm = {
-    categorie: 'Frais',
+    categorie: 'Produits de base',
     quantite: 0,
     conditionConservation: 'Chambre Froide',
     temperatureRequise: 4,
@@ -356,7 +356,7 @@ function FournisseurStockageDashboard() {
                       </div>
 
                       <div style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
-                        <div> <b>Don :</b> {c.don?.categorie || 'Nourriture'} ({c.don?.quantite} {c.don?.unite})</div>
+                        <div> <b>Don :</b> {c.don?.categorie || 'Produits de base'} ({c.don?.quantite} {c.don?.unite})</div>
                         <div> <b>Livreur :</b> {c.livreur ? `${c.livreur.prenom} ${c.livreur.nom}` : 'Non assigné'}</div>
                         <div style={{ marginTop: '4px' }}>
                            Zone Idéale : <span style={recZone.style}>{recZone.zone}</span>
@@ -476,14 +476,14 @@ function FournisseurStockageDashboard() {
                       value={stockFormData.categorie} 
                       onChange={e => setStockFormData({ ...stockFormData, categorie: e.target.value })}
                     >
-                      <option value="Frais">Frais (Laitages, desserts)</option>
-                      <option value="Viande & Poisson">Viande & Poisson</option>
-                      <option value="Fruits & Légumes">Fruits & Légumes</option>
-                      <option value="Épicerie Sucrée">Épicerie Sucrée</option>
-                      <option value="Épicerie Salée">Épicerie Salée</option>
-                      <option value="Sec">Sec (Conserves, pâtes)</option>
-                      <option value="Boissons">Boissons</option>
-                      <option value="Pain & Boulangerie">Pain & Boulangerie</option>
+                      <option value="Produits de base">Produits de base</option>
+                      <option value="Conserves">Conserves</option>
+                      <option value="Produits laitiers">Produits laitiers</option>
+                      <option value="Protéines">Protéines</option>
+                      <option value="Produits frais">Produits frais</option>
+                      <option value="Boulangerie">Boulangerie</option>
+                      <option value="Produits divers">Produits divers</option>
+                      <option value="Produits spécifiques">Produits spécifiques</option>
                     </select>
                   </div>
                   <div className="form-group">

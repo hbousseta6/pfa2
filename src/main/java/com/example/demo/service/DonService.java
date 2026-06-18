@@ -147,17 +147,36 @@ public class DonService {
     public Don update(Long id, Don details) {
         Don don = getById(id);
 
+        don.setTitre(details.getTitre());
         don.setCategorie(details.getCategorie());
         don.setQuantite(details.getQuantite());
         don.setUnite(details.getUnite());
         don.setDescription(details.getDescription());
         don.setLocalisation(details.getLocalisation());
+        don.setAdresseCollecte(details.getAdresseCollecte());
+        don.setVille(details.getVille());
         don.setLatitude(details.getLatitude());
         don.setLongitude(details.getLongitude());
         don.setDateExpiration(details.getDateExpiration());
         don.setPhotos(details.getPhotos());
+        don.setStatut(details.getStatut());
+        if (details.getDonateur() != null) {
+            don.setDonateur(details.getDonateur());
+        }
 
-        return donRepository.save(don);
+        Don saved = donRepository.save(don);
+
+        // Notifier le donateur de la modification
+        if (saved.getDonateur() != null) {
+            notificationService.createNotification(
+                saved.getDonateur().getId(),
+                "DON_MODIFIE",
+                "Le don '" + saved.getTitre() + "' a été mis à jour."
+            );
+        }
+
+        webSocketService.sendUpdate("DON_UPDATE", saved);
+        return saved;
     }
 
     @Transactional(propagation = Propagation.REQUIRED)
@@ -196,6 +215,15 @@ public class DonService {
 
         if (don.getStatut() == StatutDon.COLLECTE || don.getStatut() == StatutDon.DISTRIBUE) {
             throw new IllegalStateException("Impossible de supprimer un don déjà collecté ou distribué");
+        }
+
+        // Notifier le donateur de la suppression
+        if (don.getDonateur() != null) {
+            notificationService.createNotification(
+                don.getDonateur().getId(),
+                "DON_SUPPRIME",
+                "Le don '" + don.getTitre() + "' a été supprimé."
+            );
         }
 
         donRepository.deleteById(id);

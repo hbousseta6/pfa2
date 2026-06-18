@@ -110,6 +110,24 @@ public class MissionService {
                 "La mission '" + mission.getDescription() + "' vous a été assignée."
         );
 
+        // Notifier le bénéficiaire (pour une livraison)
+        if ("LIVRAISON".equalsIgnoreCase(mission.getType()) && mission.getDemandeDon() != null && mission.getDemandeDon().getBeneficiaire() != null) {
+            notificationService.createNotification(
+                    mission.getDemandeDon().getBeneficiaire().getId(),
+                    "MISSION_ATTRIBUEE",
+                    "Le livreur " + livreur.getPrenom() + " " + livreur.getNom() + " a été attribué à la livraison de votre demande '" + mission.getDemandeDon().getTitre() + "'."
+            );
+        }
+
+        // Notifier le donateur (pour une collecte)
+        if ("COLLECTE".equalsIgnoreCase(mission.getType()) && mission.getDon() != null && mission.getDon().getDonateur() != null) {
+            notificationService.createNotification(
+                    mission.getDon().getDonateur().getId(),
+                    "MISSION_ATTRIBUEE",
+                    "Le livreur " + livreur.getPrenom() + " " + livreur.getNom() + " a été attribué à la collecte de votre don '" + mission.getDon().getTitre() + "'."
+            );
+        }
+
         synchroniserEntitesAssociees(mission, StatutMission.ASSIGNEE);
         Mission saved = missionRepository.save(mission);
         webSocketService.sendUpdate("MISSION_UPDATE", null);
