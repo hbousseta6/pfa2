@@ -172,7 +172,7 @@ function AdminDashboard() {
           </div>
         ) : comptesEnAttente.length === 0 ? (
           <div className="empty">
-            <div className="empty-icon">👥</div>
+            <div className="empty-icon"></div>
             <p>Aucun compte en attente de validation pour le moment.</p>
           </div>
         ) : (
@@ -219,7 +219,7 @@ function AdminDashboard() {
       {/* Alertes d'Anomalie IA */}
       <div className="card" style={{ borderLeft: '4px solid var(--red)' }}>
         <div className="card-header" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <span style={{ fontSize: '20px' }}>🤖</span>
+          <span style={{ fontSize: '20px' }}></span>
           <span className="card-title" style={{ flex: 1 }}>Détections d'Anomalies et Alertes IA</span>
           <span className="badge badge-red">{stats.alertesCount} alerte(s) active(s)</span>
         </div>
@@ -251,7 +251,7 @@ function AdminDashboard() {
                       {a.message}
                     </p>
                     <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
-                      💡 <i>{a.recommandation}</i>
+                       <i>{a.recommandation}</i>
                     </div>
                   </div>
                   <div style={{ display: 'flex', gap: '8px' }}>
@@ -278,7 +278,7 @@ function AdminDashboard() {
                         style={{ color: 'var(--accent)', borderColor: 'var(--accent)' }}
                         onClick={() => handleAssignNearestDriver(a.don.id)}
                       >
-                        🚚 Assigner Livreur
+                         Assigner Livreur
                       </button>
                     )}
                     <button
@@ -299,7 +299,7 @@ function AdminDashboard() {
       {stockReport && stockReport.prioritesDistributionFIFO && stockReport.prioritesDistributionFIFO.length > 0 && (
         <div className="card">
           <div className="card-header">
-            <span className="card-title">📦 Recommandations IA : Priorisation de Distribution (FIFO)</span>
+            <span className="card-title"> Recommandations IA : Priorisation de Distribution</span>
             <span className="badge badge-green">Optimisé</span>
           </div>
           <div style={{ overflowX: 'auto' }}>
@@ -323,9 +323,9 @@ function AdminDashboard() {
                   return (
                     <tr key={idx} style={expired ? { background: 'rgba(220,38,38,0.08)' } : critique ? { background: 'rgba(239,68,68,0.05)' } : {}}>
                       <td style={{ fontWeight: '600' }}>
-                        {expired && <span style={{ marginRight: '6px' }}>⛔</span>}
-                        {critique && !expired && <span style={{ marginRight: '6px' }}>🔴</span>}
-                        {urgent && <span style={{ marginRight: '6px' }}>⚠️</span>}
+                        {expired && <span style={{ marginRight: '6px' }}></span>}
+                        {critique && !expired && <span style={{ marginRight: '6px' }}></span>}
+                        {urgent && <span style={{ marginRight: '6px' }}></span>}
                         {item.titre}
                       </td>
                       <td>{item.categorie}</td>
@@ -342,7 +342,7 @@ function AdminDashboard() {
                       <td>{item.quantite} {item.unite || 'unités'}</td>
                       <td style={{ textAlign: 'right' }}>
                         <span className={`badge ${expired ? 'badge-red' : critique ? 'badge-red' : urgent ? 'badge-orange' : 'badge-blue'}`}>
-                          {expired ? '⛔ Expiré – À retirer' : critique ? '🔴 Critique – Urgence maximale' : urgent ? '⚠️ Urgent – À distribuer' : 'Normale'}
+                          {expired ? ' Expiré – À retirer' : critique ? ' Critique – Urgence maximale' : urgent ? ' Urgent – À distribuer' : 'Normale'}
                         </span>
                       </td>
                     </tr>
@@ -358,7 +358,7 @@ function AdminDashboard() {
       {stockReport && stockReport.stocksExpirantBientot && stockReport.stocksExpirantBientot.length > 0 && (
         <div className="card" style={{ borderLeft: '4px solid var(--orange)' }}>
           <div className="card-header" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span style={{ fontSize: '20px' }}>🕐</span>
+            <span style={{ fontSize: '20px' }}></span>
             <span className="card-title" style={{ flex: 1 }}>Alerte IA : Stocks expirant dans les 5 prochains jours</span>
             <span className="badge badge-orange">{stockReport.nbStocksEnAlerteExpiration} alerte(s)</span>
           </div>
@@ -388,7 +388,7 @@ function AdminDashboard() {
                     </td>
                     <td style={{ textAlign: 'right' }}>
                       <span className={`badge ${s.niveauUrgence === 'EXPIRÉ' ? 'badge-red' : s.niveauUrgence === 'CRITIQUE' ? 'badge-red' : 'badge-orange'}`}>
-                        {s.niveauUrgence === 'EXPIRÉ' ? '⛔ EXPIRÉ' : s.niveauUrgence === 'CRITIQUE' ? '🔴 CRITIQUE' : '⚠️ URGENT'}
+                        {s.niveauUrgence === 'EXPIRÉ' ? ' EXPIRÉ' : s.niveauUrgence === 'CRITIQUE' ? ' CRITIQUE' : ' URGENT'}
                       </span>
                     </td>
                   </tr>
@@ -406,56 +406,56 @@ function AdminDashboard() {
         </h2>
         <div className="cards-grid">
           <Link to="/utilisateurs" style={{ textDecoration: 'none' }} className="item-card">
-            <div style={{ fontSize: '24px', marginBottom: '10px' }}>👥</div>
+            <div style={{ fontSize: '24px', marginBottom: '10px' }}></div>
             <div className="item-card-name">Gestion Utilisateurs</div>
             <div className="item-card-info" style={{ margin: '8px 0 0' }}>
               Lister, modifier, valider, suspendre ou supprimer les utilisateurs du système.
             </div>
           </Link>
           <Link to="/demandes-admin" style={{ textDecoration: 'none' }} className="item-card">
-            <div style={{ fontSize: '24px', marginBottom: '10px' }}>📝</div>
+            <div style={{ fontSize: '24px', marginBottom: '10px' }}></div>
             <div className="item-card-name">Demandes Bénéficiaires</div>
             <div className="item-card-info" style={{ margin: '8px 0 0' }}>
               Consulter, valider ou refuser les demandes de dons exprimées par les bénéficiaires.
             </div>
           </Link>
           <Link to="/dons" style={{ textDecoration: 'none' }} className="item-card">
-            <div style={{ fontSize: '24px', marginBottom: '10px' }}>🎁</div>
+            <div style={{ fontSize: '24px', marginBottom: '10px' }}></div>
             <div className="item-card-name">Gérer les Dons</div>
             <div className="item-card-info" style={{ margin: '8px 0 0' }}>
               Valider, modifier et suivre l'ensemble des dons physiques reçus.
             </div>
           </Link>
           <Link to="/stocks" style={{ textDecoration: 'none' }} className="item-card">
-            <div style={{ fontSize: '24px', marginBottom: '10px' }}>📦</div>
+            <div style={{ fontSize: '24px', marginBottom: '10px' }}></div>
             <div className="item-card-name">Inventaire des Stocks</div>
             <div className="item-card-info" style={{ margin: '8px 0 0' }}>
               Consulter les stocks dans les différents centres de stockage.
             </div>
           </Link>
           <Link to="/livreurs" style={{ textDecoration: 'none' }} className="item-card">
-            <div style={{ fontSize: '24px', marginBottom: '10px' }}>🚚</div>
+            <div style={{ fontSize: '24px', marginBottom: '10px' }}></div>
             <div className="item-card-name">Suivi des Livreurs</div>
             <div className="item-card-info" style={{ margin: '8px 0 0' }}>
               Voir la liste des livreurs, leur note moyenne et disponibilité.
             </div>
           </Link>
           <Link to="/benevoles" style={{ textDecoration: 'none' }} className="item-card">
-            <div style={{ fontSize: '24px', marginBottom: '10px' }}>🧡</div>
+            <div style={{ fontSize: '24px', marginBottom: '10px' }}></div>
             <div className="item-card-name">Gestion des Bénévoles</div>
             <div className="item-card-info" style={{ margin: '8px 0 0' }}>
               Gérer la liste des bénévoles, leurs compétences et disponibilités.
             </div>
           </Link>
           <Link to="/donateurs" style={{ textDecoration: 'none' }} className="item-card">
-            <div style={{ fontSize: '24px', marginBottom: '10px' }}>🎁</div>
+            <div style={{ fontSize: '24px', marginBottom: '10px' }}></div>
             <div className="item-card-name">Gestion des Donateurs</div>
             <div className="item-card-info" style={{ margin: '8px 0 0' }}>
               Consulter, modifier et gérer la liste des donateurs.
             </div>
           </Link>
           <Link to="/fournisseurs-stockage" style={{ textDecoration: 'none' }} className="item-card">
-            <div style={{ fontSize: '24px', marginBottom: '10px' }}>🏢</div>
+            <div style={{ fontSize: '24px', marginBottom: '10px' }}></div>
             <div className="item-card-name">Partenaires Stockage</div>
             <div className="item-card-info" style={{ margin: '8px 0 0' }}>
               Gérer les centres de stockage et les capacités des entrepôts.

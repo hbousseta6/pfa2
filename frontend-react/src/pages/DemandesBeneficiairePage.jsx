@@ -192,7 +192,7 @@ function DemandesBeneficiairePage() {
           alignItems: 'center',
           gap: '8px'
         }}>
-          <span>✅</span> {success}
+          {success}
         </div>
       )}
 
@@ -210,7 +210,7 @@ function DemandesBeneficiairePage() {
           alignItems: 'center',
           gap: '8px'
         }}>
-          <span>⚠️</span> {error}
+          {error}
         </div>
       )}
 
@@ -226,7 +226,7 @@ function DemandesBeneficiairePage() {
           </div>
         ) : demandes.length === 0 ? (
           <div className="empty" style={{ gridColumn: '1 / -1' }}>
-            <div className="empty-icon">📝</div>
+            <div className="empty-icon">—</div>
             <p>Vous n'avez formulé aucune demande de don pour le moment.</p>
           </div>
         ) : (
@@ -246,18 +246,18 @@ function DemandesBeneficiairePage() {
                   <p style={{ color: 'var(--text-secondary)', marginBottom: '8px', lineHeight: '1.4' }}>
                     {d.description || 'Aucune description fournie.'}
                   </p>
-                  <div>📦 <b>Quantité :</b> {d.quantite} {d.unite}</div>
-                  <div style={{ marginTop: '4px' }}>📍 <b>Adresse :</b> {d.adresseLivraison || 'Non spécifiée'}</div>
+                  <div><b>Quantité :</b> {d.quantite} {d.unite}</div>
+                  <div style={{ marginTop: '4px' }}><b>Adresse :</b> {d.adresseLivraison || 'Non spécifiée'}</div>
                 </div>
               </div>
 
               {d.statut === 'EN_ATTENTE' && (
                 <div className="item-card-actions" style={{ marginTop: '16px', display: 'flex', gap: '6px', width: '100%' }}>
                   <button className="btn btn-white btn-sm" style={{ flex: 1, justifyContent: 'center' }} onClick={() => ouvrirModal(d)}>
-                    ✏️ Modifier
+                    Modifier
                   </button>
                   <button className="btn btn-red btn-sm" style={{ flex: 1, justifyContent: 'center' }} onClick={() => supprimer(d.id)}>
-                    🗑️ Supprimer
+                    Supprimer
                   </button>
                 </div>
               )}
@@ -303,7 +303,7 @@ function DemandesBeneficiairePage() {
                     <label>Produit Disponible (Stock) *</label>
                     {availableStocks.length === 0 ? (
                       <div style={{ color: 'var(--red)', fontSize: '13px', marginTop: '6px' }}>
-                        ⚠️ Aucun produit en stock disponible pour le moment.
+                        Aucun produit en stock disponible pour le moment.
                       </div>
                     ) : (
                       <select 

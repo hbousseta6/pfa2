@@ -1,5 +1,5 @@
 // Composant réutilisable pour afficher une fiche d'information
-function InfoCard({ titre, contenu, emoji = 'ℹ️' }) {
+function InfoCard({ titre, contenu, emoji = 'ℹ' }) {
   return (
     <div className="card">
       <div className="card-header">

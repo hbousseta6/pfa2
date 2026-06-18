@@ -237,21 +237,21 @@ function FournisseurStockageDashboard() {
 
       {error && (
         <div style={{ padding: '14px', backgroundColor: 'var(--red-bg)', color: '#d46a6a', border: '1px solid rgba(240,142,142,0.2)', borderRadius: '8px', marginBottom: '20px', fontSize: '13.5px' }}>
-          ⚠️ {error}
+           {error}
         </div>
       )}
 
       {/* AI Alerts Card */}
       <div className="card" style={{ borderLeft: '4px solid var(--red)', marginBottom: '24px' }}>
         <div className="card-header" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <span style={{ fontSize: '20px' }}>🤖</span>
+          <span style={{ fontSize: '20px' }}></span>
           <span className="card-title" style={{ flex: 1 }}>Alertes & Anomalies Détectées par l'IA</span>
           <span className="badge badge-red">{alertesIA.length} alerte(s) active(s)</span>
         </div>
         <div style={{ padding: '20px' }}>
           {alertesIA.length === 0 ? (
             <div style={{ color: 'var(--text-secondary)', textAlign: 'center', padding: '10px', fontWeight: '500' }}>
-              ✅ Aucune anomalie détectée par l'IA dans les stocks ou les livraisons. Tout est conforme !
+               Aucune anomalie détectée par l'IA dans les stocks ou les livraisons. Tout est conforme !
             </div>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
@@ -276,7 +276,7 @@ function FournisseurStockageDashboard() {
                       {a.message}
                     </p>
                     <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
-                      💡 <i>{a.recommandation}</i>
+                       <i>{a.recommandation}</i>
                     </div>
                   </div>
                   <button
@@ -298,7 +298,7 @@ function FournisseurStockageDashboard() {
         {/* Chambres Froides */}
         <div className="card" style={{ padding: '20px', borderLeft: '4px solid #0ea5e9' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-            <strong style={{ fontSize: '15px' }}>❄️ Chambres Froides (Produits Frais)</strong>
+            <strong style={{ fontSize: '15px' }}> Chambres Froides (Produits Frais)</strong>
             <span style={{ fontSize: '13px', color: '#0284c7', fontWeight: '800' }}>{chambreFroideCap}% Rempli</span>
           </div>
           <div style={{ width: '100%', height: '8px', background: 'var(--bg-secondary)', borderRadius: '4px', overflow: 'hidden' }}>
@@ -310,7 +310,7 @@ function FournisseurStockageDashboard() {
         {/* Étagères Sec */}
         <div className="card" style={{ padding: '20px', borderLeft: '4px solid #f59e0b' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-            <strong style={{ fontSize: '15px' }}>📦 Étagères & Palettes (Épicerie Sec)</strong>
+            <strong style={{ fontSize: '15px' }}> Étagères & Palettes (Épicerie Sec)</strong>
             <span style={{ fontSize: '13px', color: '#b45309', fontWeight: '800' }}>{etagereSecCap}% Rempli</span>
           </div>
           <div style={{ width: '100%', height: '8px', background: 'var(--bg-secondary)', borderRadius: '4px', overflow: 'hidden' }}>
@@ -327,7 +327,7 @@ function FournisseurStockageDashboard() {
         {/* Arrivals Panel */}
         <div className="card">
           <div className="card-header">
-            <span className="card-title">🚛 Arrivées et Livraisons</span>
+            <span className="card-title"> Arrivées et Livraisons</span>
           </div>
           <div style={{ padding: '20px' }}>
             {collectesVille.filter(c => c.statut === 'EN_COURS' || c.statut === 'PLANIFIEE' || (c.statut === 'TERMINEE' && !c.qrCodeFournisseurScanne)).length === 0 ? (
@@ -356,10 +356,10 @@ function FournisseurStockageDashboard() {
                       </div>
 
                       <div style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
-                        <div>📦 <b>Don :</b> {c.don?.categorie || 'Nourriture'} ({c.don?.quantite} {c.don?.unite})</div>
-                        <div>🚚 <b>Livreur :</b> {c.livreur ? `${c.livreur.prenom} ${c.livreur.nom}` : 'Non assigné'}</div>
+                        <div> <b>Don :</b> {c.don?.categorie || 'Nourriture'} ({c.don?.quantite} {c.don?.unite})</div>
+                        <div> <b>Livreur :</b> {c.livreur ? `${c.livreur.prenom} ${c.livreur.nom}` : 'Non assigné'}</div>
                         <div style={{ marginTop: '4px' }}>
-                          📍 Zone Idéale : <span style={recZone.style}>{recZone.zone}</span>
+                           Zone Idéale : <span style={recZone.style}>{recZone.zone}</span>
                         </div>
                       </div>
 
@@ -374,21 +374,21 @@ function FournisseurStockageDashboard() {
                           flexDirection: 'column',
                           gap: '10px'
                         }}>
-                          <strong style={{ fontSize: '12px', color: 'var(--text-primary)' }}>🛠️ Contrôle strict d'accueil :</strong>
+                          <strong style={{ fontSize: '12px', color: 'var(--text-primary)' }}> Contrôle strict d'accueil :</strong>
                           <div style={{ display: 'flex', gap: '8px' }}>
                             <button 
                               className="btn btn-green btn-sm"
                               style={{ flex: 1, justifyContent: 'center' }}
                               onClick={() => handleValiderReception(c.id, true)}
                             >
-                              ✅ DLC & Qualité OK (Stocker)
+                               DLC & Qualité OK (Stocker)
                             </button>
                             <button 
                               className="btn btn-red btn-sm"
                               style={{ flex: 1, justifyContent: 'center' }}
                               onClick={() => handleValiderReception(c.id, false)}
                             >
-                              ❌ DLC Expirée / Refus
+                               DLC Expirée / Refus
                             </button>
                           </div>
                         </div>
@@ -404,7 +404,7 @@ function FournisseurStockageDashboard() {
         {/* Local Stock Levels */}
         <div className="card">
           <div className="card-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span className="card-title">📊 Éléments dans votre entrepôt</span>
+            <span className="card-title"> Éléments dans votre entrepôt</span>
             <button className="btn btn-green btn-sm" onClick={() => handleOpenStockModal()}>+ Ajouter un stock</button>
           </div>
           <div style={{ padding: '20px' }}>
@@ -443,8 +443,8 @@ function FournisseurStockageDashboard() {
                         </td>
                         <td style={{ textAlign: 'right' }}>
                           <div style={{ display: 'flex', gap: '6px', justifyContent: 'flex-end' }}>
-                            <button className="btn btn-white btn-sm" onClick={() => handleOpenStockModal(s)}>✏️</button>
-                            <button className="btn btn-red btn-sm" onClick={() => handleDeleteStock(s.id)}>🗑️</button>
+                            <button className="btn btn-white btn-sm" onClick={() => handleOpenStockModal(s)}></button>
+                            <button className="btn btn-red btn-sm" onClick={() => handleDeleteStock(s.id)}></button>
                           </div>
                         </td>
                       </tr>
@@ -505,10 +505,10 @@ function FournisseurStockageDashboard() {
                       value={stockFormData.conditionConservation} 
                       onChange={e => setStockFormData({ ...stockFormData, conditionConservation: e.target.value })}
                     >
-                      <option value="Chambre Froide">❄️ Chambre Froide</option>
-                      <option value="Réfrigérateur">🧊 Réfrigérateur</option>
-                      <option value="Étagère Sec">📦 Étagère Sec / Température Ambiante</option>
-                      <option value="Congélateur">⚠️ Congélateur</option>
+                      <option value="Chambre Froide"> Chambre Froide</option>
+                      <option value="Réfrigérateur"> Réfrigérateur</option>
+                      <option value="Étagère Sec"> Étagère Sec / Température Ambiante</option>
+                      <option value="Congélateur"> Congélateur</option>
                     </select>
                   </div>
                   <div className="form-group">

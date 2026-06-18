@@ -1,10 +1,10 @@
-/* ══════════════════════════════════════════════════
+/* 
    GestionDons — Modern Pastel, Dark Green & Beige Theme
-   ══════════════════════════════════════════════════ */
+    */
 
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 
-/* ── CSS Variables ── */
+/*  CSS Variables  */
 :root {
   /* Palette principale */
   --bg-dark-green: #1F4D3A;      /* Vert foncé */
@@ -56,7 +56,7 @@
   --shadow-hover: 0 10px 30px rgba(31, 77, 58, 0.08);
 }
 
-/* ── RESET ── */
+/*  RESET  */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
@@ -108,7 +108,7 @@ body::after {
 ::-webkit-scrollbar-thumb { background: rgba(31, 77, 58, 0.12); border-radius: 4px; }
 ::-webkit-scrollbar-thumb:hover { background: rgba(31, 77, 58, 0.24); }
 
-/* ── LAYOUT STRUCTURE ── */
+/*  LAYOUT STRUCTURE  */
 .app-container {
   display: flex;
   width: 100%;
@@ -137,7 +137,7 @@ body::after {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* ── HEADER SUPERIEUR ── */
+/*  HEADER SUPERIEUR  */
 .top-header {
   height: var(--header-height);
   background: rgba(255, 255, 255, 0.85);
@@ -281,7 +281,7 @@ body::after {
 }
 
 
-/* ── SIDEBAR NAVIGATION ── */
+/*  SIDEBAR NAVIGATION  */
 nav, .navbar {
   position: fixed;
   left: 0; top: 0;
@@ -350,7 +350,7 @@ nav, .navbar {
 }
 
 
-/* ── TEXT STYLES ── */
+/*  TEXT STYLES  */
 h1 {
   font-family: 'Outfit', sans-serif;
   font-size: 30px;
@@ -368,7 +368,7 @@ h1 {
 }
 
 
-/* ── STATS CARDS ── */
+/*  STATS CARDS  */
 .stats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -423,7 +423,7 @@ h1 {
 }
 
 
-/* ── CARDS ── */
+/*  CARDS  */
 .card {
   background: #ffffff;
   border: 1px solid var(--border-glass);
@@ -461,7 +461,7 @@ h1 {
 }
 
 
-/* ── TABLES ── */
+/*  TABLES  */
 table {
   width: 100%;
   border-collapse: collapse;
@@ -499,7 +499,7 @@ tr:hover td {
 }
 
 
-/* ── UNIFORM STATUS BADGES ── */
+/*  UNIFORM STATUS BADGES  */
 .badge {
   display: inline-flex;
   align-items: center;
@@ -523,12 +523,6 @@ tr:hover td {
   color: var(--orange);
   border-color: rgba(183, 121, 31, 0.15);
 }
-.badge-orange::before,
-.badge-EN_ATTENTE::before,
-.badge-PLANIFIEE::before {
-  content: '⏳ ';
-}
-
 /* APPROUVE / VALIDE / PUBLIE / ACCEPTE */
 .badge-green,
 .badge-PUBLIE,
@@ -539,14 +533,6 @@ tr:hover td {
   background: var(--green-bg);
   color: var(--green);
   border-color: rgba(45, 138, 99, 0.15);
-}
-.badge-green::before,
-.badge-PUBLIE::before,
-.badge-VALIDE::before,
-.badge-ACCEPTE::before,
-.badge-ACCEPTEE::before,
-.badge-APPROUVE::before {
-  content: '✅ ';
 }
 
 /* REFUSE / ANNULE */
@@ -560,14 +546,6 @@ tr:hover td {
   color: var(--red);
   border-color: rgba(197, 48, 48, 0.15);
 }
-.badge-red::before,
-.badge-REFUSE::before,
-.badge-REFUSEE::before,
-.badge-ANNULE::before,
-.badge-ANNULEE::before,
-.badge-ECHEC::before {
-  content: '❌ ';
-}
 
 /* EN_COURS */
 .badge-blue,
@@ -575,10 +553,6 @@ tr:hover td {
   background: var(--blue-bg);
   color: var(--blue);
   border-color: rgba(43, 108, 176, 0.15);
-}
-.badge-blue::before,
-.badge-EN_COURS::before {
-  content: '🚚 ';
 }
 
 /* TERMINE / DISTRIBUE / LIVRE */
@@ -591,13 +565,6 @@ tr:hover td {
   color: var(--bg-dark-green);
   border-color: rgba(31, 77, 58, 0.15);
 }
-.badge-gray::before,
-.badge-TERMINE::before,
-.badge-TERMINEE::before,
-.badge-DISTRIBUE::before,
-.badge-LIVRE::before {
-  content: '📦 ';
-}
 
 /* EN_STOCK */
 .badge-amber,
@@ -606,13 +573,9 @@ tr:hover td {
   color: #8c6d3f;
   border-color: rgba(140, 109, 63, 0.2);
 }
-.badge-amber::before,
-.badge-EN_STOCK::before {
-  content: '🏢 ';
-}
 
 
-/* ── BUTTONS ── */
+/*  BUTTONS  */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -676,7 +639,7 @@ tr:hover td {
 }
 
 
-/* ── TOOLBAR ── */
+/*  TOOLBAR  */
 .toolbar {
   display: flex;
   gap: 16px;
@@ -710,7 +673,7 @@ tr:hover td {
 }
 
 
-/* ── FORM ELEMENTS ── */
+/*  FORM ELEMENTS  */
 .form-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -762,7 +725,7 @@ input:focus, select:focus, textarea:focus {
 }
 
 
-/* ── OVERLAY & MODALS ── */
+/*  OVERLAY & MODALS  */
 .overlay {
   display: none;
   position: fixed;
@@ -812,7 +775,7 @@ input:focus, select:focus, textarea:focus {
 }
 
 
-/* ── CARDS GRID & CARDS LIST ── */
+/*  CARDS GRID & CARDS LIST  */
 .cards-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
@@ -867,7 +830,7 @@ input:focus, select:focus, textarea:focus {
 }
 
 
-/* ── EMPTY STATE ── */
+/*  EMPTY STATE  */
 .empty {
   text-align: center;
   padding: 60px 30px;
@@ -884,7 +847,7 @@ input:focus, select:focus, textarea:focus {
 }
 
 
-/* ── ANIMATIONS ── */
+/*  ANIMATIONS  */
 @keyframes cardIn {
   from { opacity: 0; transform: translateY(16px) scale(0.98); }
   to { opacity: 1; transform: translateY(0) scale(1); }
@@ -899,7 +862,7 @@ input:focus, select:focus, textarea:focus {
 }
 
 
-/* ── RESPONSIVE STYLES ── */
+/*  RESPONSIVE STYLES  */
 @media (max-width: 1024px) {
   :root {
     --sidebar-width: 220px;

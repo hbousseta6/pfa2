@@ -198,7 +198,7 @@ function UtilisateursPage() {
           alignItems: 'center',
           gap: '8px'
         }}>
-          <span>✅</span> {success}
+          <span></span> {success}
         </div>
       )}
 
@@ -216,7 +216,7 @@ function UtilisateursPage() {
           alignItems: 'center',
           gap: '8px'
         }}>
-          <span>⚠️</span> {error}
+          <span></span> {error}
         </div>
       )}
 
@@ -243,7 +243,7 @@ function UtilisateursPage() {
       {/* Toolbar de recherche et filtrage */}
       <div className="toolbar" style={{ marginBottom: '20px' }}>
         <div className="search-wrapper" style={{ flex: 2 }}>
-          <span className="search-icon">🔍</span>
+          <span className="search-icon"></span>
           <input 
             type="text" 
             placeholder="Rechercher par nom, email, téléphone..." 
@@ -279,7 +279,7 @@ function UtilisateursPage() {
           </div>
         ) : utilisateurs.length === 0 ? (
           <div className="empty" style={{ gridColumn: '1 / -1' }}>
-            <div className="empty-icon">👥</div>
+            <div className="empty-icon"></div>
             <p>Aucun utilisateur trouvé correspondant à vos critères de filtrage.</p>
           </div>
         ) : (
@@ -296,7 +296,7 @@ function UtilisateursPage() {
                   </span>
                 </div>
                 <div className="item-card-info" style={{ margin: '8px 0', fontSize: '13px' }}>
-                  <div>📞 {u.telephone || 'Non renseigné'}</div>
+                  <div> {u.telephone || 'Non renseigné'}</div>
                   <div style={{ marginTop: '6px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                     Statut :{' '}
                     <span className={`badge ${u.estValide ? 'badge-green' : 'badge-orange'}`} style={{ padding: '2px 8px', borderRadius: '4px' }}>
@@ -313,7 +313,7 @@ function UtilisateursPage() {
                     className={`btn ${u.estValide ? 'btn-white' : 'btn-green'} btn-sm`}
                     style={{ flex: 1.2, fontSize: '11.5px', justifyContent: 'center' }}
                   >
-                    {u.estValide ? '🚫 Bloquer' : '✅ Valider'}
+                    {u.estValide ? ' Bloquer' : ' Valider'}
                   </button>
                 )}
                 <button 
@@ -321,7 +321,7 @@ function UtilisateursPage() {
                   className="btn btn-white btn-sm"
                   style={{ flex: 0.8, fontSize: '11.5px', justifyContent: 'center' }}
                 >
-                  ✏️ Modif
+                   Modif
                 </button>
                 {u.role !== 'ADMINISTRATEUR' && (
                   <button 
@@ -329,7 +329,7 @@ function UtilisateursPage() {
                     className="btn btn-red btn-sm"
                     style={{ flex: 0.6, fontSize: '11.5px', justifyContent: 'center', padding: '6px' }}
                   >
-                    🗑️
+                    
                   </button>
                 )}
               </div>

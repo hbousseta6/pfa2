@@ -114,7 +114,7 @@ export default function AiAssistant() {
         }}
         title="Assistant IA"
       >
-        {isOpen ? '❌' : '✨'}
+        {isOpen ? '' : ''}
       </button>
 
       {/* Panneau de discussion */}
@@ -266,7 +266,7 @@ export default function AiAssistant() {
                       e.target.style.transform = 'none';
                     }}
                   >
-                    💡 {s}
+                     {s}
                   </button>
                 ))}
               </div>
@@ -320,7 +320,7 @@ export default function AiAssistant() {
                 transition: 'var(--transition)'
               }}
             >
-              ➔
+              
             </button>
           </div>
         </div>

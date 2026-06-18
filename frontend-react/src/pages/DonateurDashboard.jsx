@@ -163,7 +163,7 @@ function DonateurDashboard() {
         {/* Formulaire de nouveau don */}
         <div className="card" style={{ padding: '24px' }}>
           <h2 style={{ fontSize: '16px', fontWeight: '700', marginBottom: '18px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span>🎁</span> Publier un nouveau Don
+            <span></span> Publier un nouveau Don
           </h2>
 
           {successMsg && (
@@ -187,19 +187,19 @@ function DonateurDashboard() {
               <div className="form-group">
                 <label>Catégorie *</label>
                 <select value={categorie} onChange={e => setCategorie(e.target.value)} required>
-                  <option value="Légumes frais">🥦 Légumes frais</option>
-                  <option value="Légumes secs">🫘 Légumes secs (lentilles, pois chiches...)</option>
-                  <option value="Fruits frais">🍎 Fruits frais</option>
-                  <option value="Fruits secs">🥜 Fruits secs (noix, dattes...)</option>
-                  <option value="Viande et poisson">🥩 Viande et poisson (froid requis)</option>
-                  <option value="Produits laitiers">🥛 Produits laitiers (lait, fromage...)</option>
-                  <option value="Pain et pâtisseries">🍞 Pain et pâtisseries</option>
-                  <option value="Conserves">🥫 Conserves (boîtes, bocaux...)</option>
-                  <option value="Céréales et féculents">🌾 Céréales et féculents (riz, pâtes, farine...)</option>
-                  <option value="Huile et condiments">🫙 Huile, sucre, sel et condiments</option>
-                  <option value="Boissons">🧃 Boissons (jus, eau...)</option>
-                  <option value="Repas préparé">🍱 Repas préparé / plat cuisiné</option>
-                  <option value="Autre alimentaire">🍽️ Autre aliment</option>
+                  <option value="Légumes frais"> Légumes frais</option>
+                  <option value="Légumes secs"> Légumes secs (lentilles, pois chiches...)</option>
+                  <option value="Fruits frais"> Fruits frais</option>
+                  <option value="Fruits secs"> Fruits secs (noix, dattes...)</option>
+                  <option value="Viande et poisson"> Viande et poisson (froid requis)</option>
+                  <option value="Produits laitiers"> Produits laitiers (lait, fromage...)</option>
+                  <option value="Pain et pâtisseries"> Pain et pâtisseries</option>
+                  <option value="Conserves"> Conserves (boîtes, bocaux...)</option>
+                  <option value="Céréales et féculents"> Céréales et féculents (riz, pâtes, farine...)</option>
+                  <option value="Huile et condiments"> Huile, sucre, sel et condiments</option>
+                  <option value="Boissons"> Boissons (jus, eau...)</option>
+                  <option value="Repas préparé"> Repas préparé / plat cuisiné</option>
+                  <option value="Autre alimentaire"> Autre aliment</option>
                 </select>
               </div>
 
@@ -294,7 +294,7 @@ function DonateurDashboard() {
         {/* Historique personnel */}
         <div className="card">
           <div className="card-header">
-            <span className="card-title">📜 Historique de vos contributions</span>
+            <span className="card-title"> Historique de vos contributions</span>
             <button className="btn btn-white btn-sm" onClick={fetchDonations}>Actualiser</button>
           </div>
 
@@ -304,7 +304,7 @@ function DonateurDashboard() {
             </div>
           ) : dons.length === 0 ? (
             <div className="empty">
-              <div className="empty-icon">🤝</div>
+              <div className="empty-icon"></div>
               <p>Vous n'avez pas encore publié de don. Commencez dès maintenant !</p>
             </div>
           ) : (
@@ -323,7 +323,7 @@ function DonateurDashboard() {
                     <tr key={d.id}>
                       <td>
                         <div style={{ fontWeight: '700', color: 'var(--text-primary)' }}>{d.titre || `${d.categorie}`}</div>
-                        <div style={{ fontSize: '12px', color: 'var(--accent)', marginTop: '2px' }}>🕒 Créneau : {d.creneauHoraire || '—'}</div>
+                        <div style={{ fontSize: '12px', color: 'var(--accent)', marginTop: '2px' }}> Créneau : {d.creneauHoraire || '—'}</div>
                         {d.description && <div style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>{d.description}</div>}
                       </td>
                       <td style={{ fontWeight: '600' }}>{d.quantite} {d.unite}</td>

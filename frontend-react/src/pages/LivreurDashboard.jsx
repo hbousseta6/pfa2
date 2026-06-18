@@ -53,9 +53,9 @@ const isMissionInCity = (m, city) => {
   return lieu.includes(c) || depart.includes(c) || arrivee.includes(c);
 };
 
-// ─────────────────────────────────────────────────────────
+// 
 //  Sub-component: badge statut
-// ─────────────────────────────────────────────────────────
+// 
 const BadgeStatut = ({ statut }) => {
   const map = {
     DISPONIBLE: ['badge-green', 'Disponible'],
@@ -70,9 +70,9 @@ const BadgeStatut = ({ statut }) => {
   return <span className={`badge ${cls}`}>{label}</span>;
 };
 
-// ─────────────────────────────────────────────────────────
+// 
 //  Sub-component: Mission Card (shared between both pages)
-// ─────────────────────────────────────────────────────────
+// 
 function MissionCard({ m, isAvailable, onAccepter, onDemarrer, onTerminer, onRefuser, onIncident, onDemanderAide }) {
   const startCoords = getCoordinates(m.adresseDepart);
   const endCoords = getCoordinates(m.adresseArrivee);
@@ -100,7 +100,7 @@ function MissionCard({ m, isAvailable, onAccepter, onDemarrer, onTerminer, onRef
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
             <span className={`badge ${isCollecte ? 'badge-orange' : 'badge-blue'}`}>
-              {isCollecte ? '🚛 COLLECTE' : '📦 LIVRAISON'}
+              {isCollecte ? ' COLLECTE' : ' LIVRAISON'}
             </span>
             <span style={{ fontSize: '12px', fontWeight: '700', color: 'var(--text-muted)' }}>#{m.id}</span>
           </div>
@@ -114,21 +114,21 @@ function MissionCard({ m, isAvailable, onAccepter, onDemarrer, onTerminer, onRef
       {/* Adresses */}
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', fontSize: '13px', color: 'var(--text-secondary)' }}>
         <div>
-          <div>🛫 <b>Départ :</b> {m.adresseDepart || '—'}</div>
+          <div> <b>Départ :</b> {m.adresseDepart || '—'}</div>
           {isCollecte && m.don?.donateur && (
-            <div style={{ marginTop: '4px' }}>🙋 <b>Donateur :</b> {m.don.donateur.nom} {m.don.donateur.prenom}</div>
+            <div style={{ marginTop: '4px' }}> <b>Donateur :</b> {m.don.donateur.nom} {m.don.donateur.prenom}</div>
           )}
           {isCollecte && m.don && (
-            <div style={{ marginTop: '4px' }}>🏷️ <b>Don :</b> {m.don.titre || `Don #${m.don.id}`}</div>
+            <div style={{ marginTop: '4px' }}> <b>Don :</b> {m.don.titre || `Don #${m.don.id}`}</div>
           )}
         </div>
         <div>
-          <div>🛬 <b>Arrivée :</b> {m.adresseArrivee || '—'}</div>
+          <div> <b>Arrivée :</b> {m.adresseArrivee || '—'}</div>
           {!isCollecte && m.demandeDon?.beneficiaire && (
-            <div style={{ marginTop: '4px' }}>🏁 <b>Bénéficiaire :</b> {m.demandeDon.beneficiaire.nom} {m.demandeDon.beneficiaire.prenom}</div>
+            <div style={{ marginTop: '4px' }}> <b>Bénéficiaire :</b> {m.demandeDon.beneficiaire.nom} {m.demandeDon.beneficiaire.prenom}</div>
           )}
           {!isCollecte && m.demandeDon && (
-            <div style={{ marginTop: '4px' }}>📋 <b>Demande :</b> {m.demandeDon.titre || `Demande #${m.demandeDon.id}`}</div>
+            <div style={{ marginTop: '4px' }}> <b>Demande :</b> {m.demandeDon.titre || `Demande #${m.demandeDon.id}`}</div>
           )}
         </div>
       </div>
@@ -142,11 +142,11 @@ function MissionCard({ m, isAvailable, onAccepter, onDemarrer, onTerminer, onRef
         fontSize: '13px',
         color: isCollecte ? '#b45309' : '#1d4ed8'
       }}>
-        📦 <b>Quantité &amp; Catégorie :</b>{' '}
+         <b>Quantité &amp; Catégorie :</b>{' '}
         {m.don ? `${m.don.quantite} ${m.don.unite || ''}` : m.demandeDon ? `${m.demandeDon.quantite} ${m.demandeDon.unite || ''}` : '—'}
         {' '}({m.don?.categorie || m.demandeDon?.categorie || 'Alimentaire'})
         {m.distanceKm && (
-          <span style={{ marginLeft: '12px' }}>🛣️ <b>{m.distanceKm.toFixed(1)} km</b></span>
+          <span style={{ marginLeft: '12px' }}> <b>{m.distanceKm.toFixed(1)} km</b></span>
         )}
       </div>
 
@@ -161,7 +161,7 @@ function MissionCard({ m, isAvailable, onAccepter, onDemarrer, onTerminer, onRef
           color: '#b91c1c',
           fontWeight: '700'
         }}>
-          ⚠️ <b>Incident :</b> {m.incidentNotes}
+           <b>Incident :</b> {m.incidentNotes}
         </div>
       )}
 
@@ -173,8 +173,8 @@ function MissionCard({ m, isAvailable, onAccepter, onDemarrer, onTerminer, onRef
               attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
               url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
             />
-            <Marker position={startCoords}><Popup>🛫 Départ : {m.adresseDepart}</Popup></Marker>
-            <Marker position={endCoords}><Popup>🛬 Arrivée : {m.adresseArrivee}</Popup></Marker>
+            <Marker position={startCoords}><Popup> Départ : {m.adresseDepart}</Popup></Marker>
+            <Marker position={endCoords}><Popup> Arrivée : {m.adresseArrivee}</Popup></Marker>
             <Polyline positions={[startCoords, endCoords]} color={accentColor} dashArray="5,10" />
           </MapContainer>
         </div>
@@ -184,7 +184,7 @@ function MissionCard({ m, isAvailable, onAccepter, onDemarrer, onTerminer, onRef
       <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
         {isAvailable ? (
           <button className="btn btn-blue btn-sm" style={{ flex: 1, justifyContent: 'center' }} onClick={() => onAccepter(m.id)}>
-            🤝 Accepter la mission
+             Accepter la mission
           </button>
         ) : (
           <>
@@ -195,30 +195,30 @@ function MissionCard({ m, isAvailable, onAccepter, onDemarrer, onTerminer, onRef
                 className="btn btn-white btn-sm"
                 style={{ textDecoration: 'none', color: 'var(--text-primary)' }}
               >
-                🗺️ Google Maps
+                 Google Maps
               </a>
             )}
             {m.statut === 'ASSIGNEE' && (
               <>
-                <button className="btn btn-green btn-sm" onClick={() => onDemarrer(m.id)}>🚚 Commencer</button>
+                <button className="btn btn-green btn-sm" onClick={() => onDemarrer(m.id)}> Commencer</button>
                 {isCollecte && (
                   <button className="btn btn-white btn-sm" style={{ color: '#f59e0b', borderColor: '#f59e0b' }} onClick={() => onDemanderAide(m.don?.id)}>
-                    🙋 Aide Bénévoles
+                     Aide Bénévoles
                   </button>
                 )}
-                <button className="btn btn-red btn-sm" onClick={() => onRefuser(m.id)}>❌ Décliner</button>
+                <button className="btn btn-red btn-sm" onClick={() => onRefuser(m.id)}> Décliner</button>
               </>
             )}
             {m.statut === 'EN_COURS' && (
               <>
-                <button className="btn btn-blue btn-sm" onClick={() => onTerminer(m.id)}>🏁 Terminer</button>
-                <button className="btn btn-white btn-sm" style={{ color: '#d97706', borderColor: '#f59e0b' }} onClick={() => onIncident(m.id)}>⚠️ Signaler</button>
+                <button className="btn btn-blue btn-sm" onClick={() => onTerminer(m.id)}> Terminer</button>
+                <button className="btn btn-white btn-sm" style={{ color: '#d97706', borderColor: '#f59e0b' }} onClick={() => onIncident(m.id)}> Signaler</button>
                 {isCollecte && (
                   <button className="btn btn-white btn-sm" style={{ color: '#f59e0b', borderColor: '#f59e0b' }} onClick={() => onDemanderAide(m.don?.id)}>
-                    🙋 Aide Bénévoles
+                     Aide Bénévoles
                   </button>
                 )}
-                <button className="btn btn-red btn-sm" onClick={() => onRefuser(m.id)}>❌ Libérer</button>
+                <button className="btn btn-red btn-sm" onClick={() => onRefuser(m.id)}> Libérer</button>
               </>
             )}
           </>
@@ -228,9 +228,9 @@ function MissionCard({ m, isAvailable, onAccepter, onDemarrer, onTerminer, onRef
   );
 }
 
-// ─────────────────────────────────────────────────────────
+// 
 //  Sub-component: Available + My missions panel
-// ─────────────────────────────────────────────────────────
+// 
 function MissionsPanel({ type, missions, userId, city, onAccepter, onDemarrer, onTerminer, onRefuser, onIncident, onDemanderAide }) {
   const [subTab, setSubTab] = useState('DISPONIBLES');
   const labelType = type === 'COLLECTE' ? 'collecte' : 'livraison';
@@ -247,10 +247,10 @@ function MissionsPanel({ type, missions, userId, city, onAccepter, onDemarrer, o
   const terminees = mesMissions.filter(m => m.statut === 'TERMINEE');
 
   const tabs = [
-    { key: 'DISPONIBLES', label: `🔍 Disponibles`, count: disponibles.length },
-    { key: 'AVENIR', label: `📅 À Venir`, count: aVenir.length },
-    { key: 'EN_COURS', label: `⚡ En Cours`, count: enCours.length },
-    { key: 'TERMINEE', label: `✅ Terminées`, count: terminees.length },
+    { key: 'DISPONIBLES', label: ` Disponibles`, count: disponibles.length },
+    { key: 'AVENIR', label: ` À Venir`, count: aVenir.length },
+    { key: 'EN_COURS', label: ` En Cours`, count: enCours.length },
+    { key: 'TERMINEE', label: ` Terminées`, count: terminees.length },
   ];
 
   const currentList =
@@ -314,7 +314,7 @@ function MissionsPanel({ type, missions, userId, city, onAccepter, onDemarrer, o
             border: '1px dashed var(--border-glass)'
           }}>
             <div style={{ fontSize: '40px', marginBottom: '12px' }}>
-              {isAvailableTab ? '🔍' : subTab === 'AVENIR' ? '📅' : subTab === 'EN_COURS' ? '⚡' : '✅'}
+              {isAvailableTab ? '' : subTab === 'AVENIR' ? '' : subTab === 'EN_COURS' ? '' : ''}
             </div>
             <div style={{ fontSize: '15px', fontWeight: '600' }}>
               Aucune mission de {labelType} dans cette catégorie
@@ -343,9 +343,9 @@ function MissionsPanel({ type, missions, userId, city, onAccepter, onDemarrer, o
   );
 }
 
-// ─────────────────────────────────────────────────────────
+// 
 //  Main Dashboard
-// ─────────────────────────────────────────────────────────
+// 
 function LivreurDashboard() {
   const { user } = useAuth();
   const [livreurDetails, setLivreurDetails] = useState(null);
@@ -527,7 +527,7 @@ function LivreurDashboard() {
     }
   };
 
-  // ── Computed stats ──
+  //  Computed stats 
   const livraisons = missions.filter(m => m.type === 'LIVRAISON');
   const collectes = missions.filter(m => m.type === 'COLLECTE');
 
@@ -543,17 +543,17 @@ function LivreurDashboard() {
     (m.statut === 'DISPONIBLE' || m.statut === 'OUVERTE') && !m.livreur && isMissionInCity(m, currentCity)
   );
 
-  // ── Navigation pages ──
+  //  Navigation pages 
   const pages = [
-    { key: 'DASHBOARD', label: '🏠 Tableau de Bord', emoji: '🏠' },
-    { key: 'LIVRAISONS', label: '📦 Missions de Livraison', emoji: '📦', badge: disponiblesLivraisons.length },
-    { key: 'COLLECTES', label: '🚛 Collectes', emoji: '🚛', badge: disponiblesCollectes.length },
+    { key: 'DASHBOARD', label: ' Tableau de Bord', emoji: '' },
+    { key: 'LIVRAISONS', label: ' Missions de Livraison', emoji: '', badge: disponiblesLivraisons.length },
+    { key: 'COLLECTES', label: ' Collectes', emoji: '', badge: disponiblesCollectes.length },
   ];
 
   if (loading) {
     return (
       <div className="page" style={{ textAlign: 'center', paddingTop: '80px' }}>
-        <div style={{ fontSize: '40px', marginBottom: '16px' }}>⏳</div>
+        <div style={{ fontSize: '40px', marginBottom: '16px' }}></div>
         <div style={{ fontSize: '16px', color: 'var(--text-secondary)', fontWeight: '600' }}>Chargement des missions...</div>
       </div>
     );
@@ -562,7 +562,7 @@ function LivreurDashboard() {
   return (
     <div className="page" style={{ maxWidth: '1200px', padding: '20px' }}>
 
-      {/* ── Header ── */}
+      {/*  Header  */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px', marginBottom: '24px' }}>
         <div>
           <h1>
@@ -587,7 +587,7 @@ function LivreurDashboard() {
             <div>
               <div style={{ fontSize: '10px', fontWeight: '800', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Statut</div>
               <div style={{ fontSize: '14px', fontWeight: '700', color: livreurDetails.disponible ? '#3ba876' : 'var(--text-secondary)', marginTop: '2px' }}>
-                {livreurDetails.disponible ? '🟢 Disponible' : '⚫ Indisponible'}
+                {livreurDetails.disponible ? ' Disponible' : ' Indisponible'}
               </div>
             </div>
             <button
@@ -601,18 +601,18 @@ function LivreurDashboard() {
         )}
       </div>
 
-      {/* ── Error ── */}
+      {/*  Error  */}
       {error && (
         <div style={{ padding: '14px', backgroundColor: 'var(--red-bg)', color: '#d46a6a', border: '1px solid rgba(240,142,142,0.2)', borderRadius: '8px', marginBottom: '20px', fontSize: '13.5px' }}>
-          ⚠️ {error}
+           {error}
         </div>
       )}
 
 
 
-      {/* ══════════════════════════════════════════════════
+      {/* 
           PAGE: TABLEAU DE BORD
-      ══════════════════════════════════════════════════ */}
+       */}
       {activePage === 'DASHBOARD' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
 
@@ -623,19 +623,19 @@ function LivreurDashboard() {
               <div style={{ display: 'flex', gap: '32px', flexWrap: 'wrap' }}>
                 <div>
                   <div style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: '700', textTransform: 'uppercase' }}>Véhicule</div>
-                  <div style={{ fontSize: '15px', fontWeight: '700', color: 'var(--text-primary)', marginTop: '4px' }}>🚗 {livreurDetails?.vehicule || 'Véhicule standard'}</div>
+                  <div style={{ fontSize: '15px', fontWeight: '700', color: 'var(--text-primary)', marginTop: '4px' }}> {livreurDetails?.vehicule || 'Véhicule standard'}</div>
                 </div>
                 <div>
                   <div style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: '700', textTransform: 'uppercase' }}>Permis</div>
-                  <div style={{ fontSize: '15px', fontWeight: '700', color: 'var(--text-primary)', marginTop: '4px' }}>🪪 Catégorie {livreurDetails?.permisCategorie || 'B'}</div>
+                  <div style={{ fontSize: '15px', fontWeight: '700', color: 'var(--text-primary)', marginTop: '4px' }}> Catégorie {livreurDetails?.permisCategorie || 'B'}</div>
                 </div>
                 <div>
                   <div style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: '700', textTransform: 'uppercase' }}>Missions Accomplies</div>
-                  <div style={{ fontSize: '15px', fontWeight: '700', color: 'var(--text-primary)', marginTop: '4px' }}>🏆 {livreurDetails?.nbMissionsEffectuees || 0}</div>
+                  <div style={{ fontSize: '15px', fontWeight: '700', color: 'var(--text-primary)', marginTop: '4px' }}> {livreurDetails?.nbMissionsEffectuees || 0}</div>
                 </div>
                 <div>
                   <div style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: '700', textTransform: 'uppercase' }}>Note Moyenne</div>
-                  <div style={{ fontSize: '15px', fontWeight: '700', color: 'var(--text-primary)', marginTop: '4px' }}>⭐ {livreurDetails?.noteMoyenne?.toFixed(1) || '5.0'}/5</div>
+                  <div style={{ fontSize: '15px', fontWeight: '700', color: 'var(--text-primary)', marginTop: '4px' }}> {livreurDetails?.noteMoyenne?.toFixed(1) || '5.0'}/5</div>
                 </div>
               </div>
             </div>
@@ -661,10 +661,10 @@ function LivreurDashboard() {
           {/* Stats globales */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '16px' }}>
             {[
-              { label: 'Livraisons disponibles', value: disponiblesLivraisons.length, color: '#3b82f6', bg: 'rgba(59,130,246,0.08)', icon: '📦', page: 'LIVRAISONS' },
-              { label: 'Collectes disponibles', value: disponiblesCollectes.length, color: '#f59e0b', bg: 'rgba(245,158,11,0.08)', icon: '🚛', page: 'COLLECTES' },
-              { label: 'Mes livraisons actives', value: myLivraisons.filter(m => m.statut === 'EN_COURS' || m.statut === 'ASSIGNEE').length, color: '#8b5cf6', bg: 'rgba(139,92,246,0.08)', icon: '🚚', page: 'LIVRAISONS' },
-              { label: 'Mes collectes actives', value: myCollectes.filter(m => m.statut === 'EN_COURS' || m.statut === 'ASSIGNEE').length, color: '#10b981', bg: 'rgba(16,185,129,0.08)', icon: '📥', page: 'COLLECTES' },
+              { label: 'Livraisons disponibles', value: disponiblesLivraisons.length, color: '#3b82f6', bg: 'rgba(59,130,246,0.08)', icon: '', page: 'LIVRAISONS' },
+              { label: 'Collectes disponibles', value: disponiblesCollectes.length, color: '#f59e0b', bg: 'rgba(245,158,11,0.08)', icon: '', page: 'COLLECTES' },
+              { label: 'Mes livraisons actives', value: myLivraisons.filter(m => m.statut === 'EN_COURS' || m.statut === 'ASSIGNEE').length, color: '#8b5cf6', bg: 'rgba(139,92,246,0.08)', icon: '', page: 'LIVRAISONS' },
+              { label: 'Mes collectes actives', value: myCollectes.filter(m => m.statut === 'EN_COURS' || m.statut === 'ASSIGNEE').length, color: '#10b981', bg: 'rgba(16,185,129,0.08)', icon: '', page: 'COLLECTES' },
             ].map(s => (
               <div
                 key={s.label}
@@ -693,7 +693,7 @@ function LivreurDashboard() {
             {/* Livraisons récentes */}
             <div className="card">
               <div className="card-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span className="card-title">📦 Dernières Livraisons Disponibles</span>
+                <span className="card-title"> Dernières Livraisons Disponibles</span>
                 <button className="btn btn-blue btn-sm" onClick={() => setActivePage('LIVRAISONS')} style={{ padding: '6px 12px', fontSize: '12px' }}>Voir tout</button>
               </div>
               <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
@@ -705,7 +705,7 @@ function LivreurDashboard() {
                   disponiblesLivraisons.slice(0, 3).map(m => (
                     <div key={m.id} style={{ padding: '12px 14px', background: 'rgba(59,130,246,0.05)', border: '1px solid rgba(59,130,246,0.1)', borderRadius: '10px', fontSize: '13px' }}>
                       <div style={{ fontWeight: '700', color: 'var(--text-primary)', marginBottom: '4px' }}>#{m.id} – {m.description || 'Livraison'}</div>
-                      <div style={{ color: 'var(--text-secondary)' }}>🛫 {m.adresseDepart} → 🛬 {m.adresseArrivee}</div>
+                      <div style={{ color: 'var(--text-secondary)' }}> {m.adresseDepart} →  {m.adresseArrivee}</div>
                     </div>
                   ))
                 )}
@@ -715,7 +715,7 @@ function LivreurDashboard() {
             {/* Collectes récentes */}
             <div className="card">
               <div className="card-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span className="card-title">🚛 Dernières Collectes Disponibles</span>
+                <span className="card-title"> Dernières Collectes Disponibles</span>
                 <button className="btn btn-white btn-sm" onClick={() => setActivePage('COLLECTES')} style={{ padding: '6px 12px', fontSize: '12px', color: '#d97706', borderColor: '#f59e0b' }}>Voir tout</button>
               </div>
               <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
@@ -727,7 +727,7 @@ function LivreurDashboard() {
                   disponiblesCollectes.slice(0, 3).map(m => (
                     <div key={m.id} style={{ padding: '12px 14px', background: 'rgba(245,158,11,0.05)', border: '1px solid rgba(245,158,11,0.1)', borderRadius: '10px', fontSize: '13px' }}>
                       <div style={{ fontWeight: '700', color: 'var(--text-primary)', marginBottom: '4px' }}>#{m.id} – {m.description || 'Collecte'}</div>
-                      <div style={{ color: 'var(--text-secondary)' }}>🛫 {m.adresseDepart} → 🛬 {m.adresseArrivee}</div>
+                      <div style={{ color: 'var(--text-secondary)' }}> {m.adresseDepart} →  {m.adresseArrivee}</div>
                     </div>
                   ))
                 )}
@@ -739,7 +739,7 @@ function LivreurDashboard() {
           {myMissions.filter(m => m.statut === 'EN_COURS' || m.statut === 'ASSIGNEE').length > 0 && (
             <div className="card">
               <div className="card-header">
-                <span className="card-title">⚡ Mes Missions Actives</span>
+                <span className="card-title"> Mes Missions Actives</span>
                 <span className="badge badge-orange">{myMissions.filter(m => m.statut === 'EN_COURS' || m.statut === 'ASSIGNEE').length}</span>
               </div>
               <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
@@ -762,14 +762,14 @@ function LivreurDashboard() {
         </div>
       )}
 
-      {/* ══════════════════════════════════════════════════
+      {/* 
           PAGE: MISSIONS DE LIVRAISON
-      ══════════════════════════════════════════════════ */}
+       */}
       {activePage === 'LIVRAISONS' && (
         <div>
           <div style={{ marginBottom: '20px' }}>
             <h2 style={{ fontSize: '20px', fontWeight: '800', color: 'var(--text-primary)', margin: 0 }}>
-              📦 Missions de Livraison
+               Missions de Livraison
             </h2>
             <p style={{ color: 'var(--text-muted)', fontSize: '13.5px', margin: '4px 0 0' }}>
               Livraison de dons alimentaires du stock aux bénéficiaires
@@ -790,14 +790,14 @@ function LivreurDashboard() {
         </div>
       )}
 
-      {/* ══════════════════════════════════════════════════
+      {/* 
           PAGE: COLLECTES
-      ══════════════════════════════════════════════════ */}
+       */}
       {activePage === 'COLLECTES' && (
         <div>
           <div style={{ marginBottom: '20px' }}>
             <h2 style={{ fontSize: '20px', fontWeight: '800', color: 'var(--text-primary)', margin: 0 }}>
-              🚛 Missions de Collecte
+               Missions de Collecte
             </h2>
             <p style={{ color: 'var(--text-muted)', fontSize: '13.5px', margin: '4px 0 0' }}>
               Collecte de dons alimentaires chez les donateurs pour les ramener à l'entrepôt
@@ -818,13 +818,13 @@ function LivreurDashboard() {
         </div>
       )}
 
-      {/* ── Incident Modal ── */}
+      {/*  Incident Modal  */}
       {showIncidentModal && (
         <div className="overlay show" onClick={() => setShowIncidentModal(false)}>
           <div className="modal" onClick={e => e.stopPropagation()} style={{ maxWidth: '420px', padding: '24px' }}>
             <div className="modal-head" style={{ marginBottom: '16px' }}>
-              <span className="modal-title">⚠️ Signaler un Problème / Retard</span>
-              <button className="btn btn-white btn-sm" onClick={() => setShowIncidentModal(false)}>✕</button>
+              <span className="modal-title"> Signaler un Problème / Retard</span>
+              <button className="btn btn-white btn-sm" onClick={() => setShowIncidentModal(false)}></button>
             </div>
             <form onSubmit={handleIncidentSubmit}>
               <div className="form-group" style={{ marginBottom: '20px' }}>

@@ -156,21 +156,27 @@ function LoginPage() {
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-              <span style={{ fontSize: '20px', background: 'rgba(255,255,255,0.08)', width: '42px', height: '42px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>🎁</span>
+              <span style={{ background: 'rgba(255,255,255,0.08)', width: '42px', height: '42px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ffffff' }}>
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" /></svg>
+              </span>
               <div>
                 <h4 style={{ fontSize: '13.5px', fontWeight: '700', color: 'var(--bg-beige)' }}>Publication simplifiée</h4>
                 <p style={{ fontSize: '12px', color: 'rgba(255,255,255,0.65)' }}>Donateurs, publiez vos excédents en quelques clics.</p>
               </div>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-              <span style={{ fontSize: '20px', background: 'rgba(255,255,255,0.08)', width: '42px', height: '42px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>🚚</span>
+              <span style={{ background: 'rgba(255,255,255,0.08)', width: '42px', height: '42px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ffffff' }}>
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0zM13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 001 1h2m4-3a2 2 0 00-2-2h-3V7a1 1 0 00-1-1H9" /></svg>
+              </span>
               <div>
                 <h4 style={{ fontSize: '13.5px', fontWeight: '700', color: 'var(--bg-beige)' }}>Logistique Intelligente</h4>
                 <p style={{ fontSize: '12px', color: 'rgba(255,255,255,0.65)' }}>Planification de tournées et entraide de manutention.</p>
               </div>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-              <span style={{ fontSize: '20px', background: 'rgba(255,255,255,0.08)', width: '42px', height: '42px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>🏢</span>
+              <span style={{ background: 'rgba(255,255,255,0.08)', width: '42px', height: '42px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ffffff' }}>
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>
+              </span>
               <div>
                 <h4 style={{ fontSize: '13.5px', fontWeight: '700', color: 'var(--bg-beige)' }}>Gestion froide & Alertes IA</h4>
                 <p style={{ fontSize: '12px', color: 'rgba(255,255,255,0.65)' }}>Contrôles stricts de DLC et alertes de conservation.</p>

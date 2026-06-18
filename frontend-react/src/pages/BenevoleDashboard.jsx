@@ -132,7 +132,7 @@ function BenevoleDashboard() {
 
       {error && (
         <div style={{ padding: '14px', backgroundColor: 'var(--red-bg)', color: '#d46a6a', border: '1px solid rgba(240,142,142,0.2)', borderRadius: '8px', marginBottom: '20px', fontSize: '13.5px' }}>
-          ⚠️ {error}
+          {error}
         </div>
       )}
 
@@ -142,7 +142,7 @@ function BenevoleDashboard() {
         {/* Left column: Demandes de renfort des livreurs */}
         <div className="card">
           <div className="card-header" style={{ borderLeft: '4px solid #f59e0b' }}>
-            <span className="card-title">🚨 Demandes d'entraide des livreurs ({demandesAide.length})</span>
+            <span className="card-title">Demandes d'entraide des livreurs ({demandesAide.length})</span>
           </div>
           <div style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
             {demandesAide.length === 0 ? (
@@ -162,14 +162,14 @@ function BenevoleDashboard() {
                 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <span style={{ fontWeight: '800', color: 'var(--text-primary)' }}>
-                      👤 Livreur : {req.livreur?.prenom} {req.livreur?.nom}
+                      Livreur : {req.livreur?.prenom} {req.livreur?.nom}
                     </span>
                     <span className="badge badge-orange">Important</span>
                   </div>
 
                   <div style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
-                    <div>📦 <b>Don à charger :</b> {req.collecte?.don?.categorie || 'Nourriture'} ({req.collecte?.don?.quantite} {req.collecte?.don?.unite})</div>
-                    <div>📍 <b>Lieu de collecte :</b> {req.collecte?.don?.adresseCollecte || req.collecte?.itineraire}</div>
+                    <div><b>Don à charger :</b> {req.collecte?.don?.categorie || 'Nourriture'} ({req.collecte?.don?.quantite} {req.collecte?.don?.unite})</div>
+                    <div><b>Lieu de collecte :</b> {req.collecte?.don?.adresseCollecte || req.collecte?.itineraire}</div>
                   </div>
 
                   <button 
@@ -177,7 +177,7 @@ function BenevoleDashboard() {
                     style={{ marginTop: '8px', justifyContent: 'center' }}
                     onClick={() => handleAccepterEntraide(req.id)}
                   >
-                    🤝 Venir en renfort pour manutention
+                    Venir en renfort pour manutention
                   </button>
                 </div>
               ))
@@ -188,7 +188,7 @@ function BenevoleDashboard() {
         {/* Right column: Agenda des collectes locales */}
         <div className="card">
           <div className="card-header">
-            <span className="card-title">📅 Agenda des Collectes de {villeFiltre}</span>
+            <span className="card-title">Agenda des Collectes de {villeFiltre}</span>
           </div>
           <div style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
             {collectesVille.length === 0 ? (
@@ -230,14 +230,14 @@ function BenevoleDashboard() {
                           fontSize: '12.5px',
                           textAlign: 'center'
                         }}>
-                          ✅ Inscrit pour aider : <b>{assignedPoint === 'DONATEUR' ? 'Chez le Donateur' : 'Au centre de Stockage'}</b>
+                          Inscrit pour aider : <b>{assignedPoint === 'DONATEUR' ? 'Chez le Donateur' : 'Au centre de Stockage'}</b>
                         </div>
                         <button 
                           className="btn btn-white btn-sm"
                           style={{ justifyContent: 'center', fontSize: '11px', color: 'var(--red)', borderColor: 'rgba(239, 68, 68, 0.2)' }}
                           onClick={() => handleAnnulerAidePointFixe(c.id)}
                         >
-                          ❌ Annuler mon inscription
+                          Annuler mon inscription
                         </button>
                       </div>
                     ) : (
@@ -247,14 +247,14 @@ function BenevoleDashboard() {
                           style={{ flex: 1, justifyContent: 'center', fontSize: '12px' }}
                           onClick={() => handleProposerAidePointFixe(c.id, 'DONATEUR')}
                         >
-                          🙋 Aider chez le Donateur
+                          Aider chez le Donateur
                         </button>
                         <button 
                           className="btn btn-white btn-sm"
                           style={{ flex: 1, justifyContent: 'center', fontSize: '12px' }}
                           onClick={() => handleProposerAidePointFixe(c.id, 'STOCKAGE')}
                         >
-                          🏢 Aider au Stockage
+                          Aider au Stockage
                         </button>
                       </div>
                     )}

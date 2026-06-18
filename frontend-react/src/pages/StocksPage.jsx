@@ -143,7 +143,7 @@ function StocksPage() {
                 </div>
                 
                 <div style={{ margin: '8px 0', fontSize: '13px', color: 'var(--text-secondary)' }}>
-                  📅 <b>Expiration :</b> <span style={{ color: 'var(--red)', fontWeight: 'bold' }}>{s.dateExpiration || "Non spécifiée"}</span>
+                  <b>Expiration :</b> <span style={{ color: 'var(--red)', fontWeight: 'bold' }}>{s.dateExpiration || "Non spécifiée"}</span>
                 </div>
 
                 <div style={{marginBottom:"14px"}}>

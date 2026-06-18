@@ -136,7 +136,7 @@ function DemandesAdminPage() {
           alignItems: 'center',
           gap: '8px'
         }}>
-          <span>✅</span> {success}
+          <span></span> {success}
         </div>
       )}
 
@@ -154,14 +154,14 @@ function DemandesAdminPage() {
           alignItems: 'center',
           gap: '8px'
         }}>
-          <span>⚠️</span> {error}
+          <span></span> {error}
         </div>
       )}
 
       {/* Toolbar */}
       <div className="toolbar" style={{ marginBottom: '20px' }}>
         <div className="search-wrapper" style={{ flex: 1 }}>
-          <span className="search-icon">🔍</span>
+          <span className="search-icon"></span>
           <input 
             type="text" 
             placeholder="Rechercher par bénéficiaire ou titre..." 
@@ -187,7 +187,7 @@ function DemandesAdminPage() {
           </div>
         ) : demandes.length === 0 ? (
           <div className="empty">
-            <div className="empty-icon">📝</div>
+            <div className="empty-icon"></div>
             <p>Aucune demande de don correspondante.</p>
           </div>
         ) : (
@@ -209,7 +209,7 @@ function DemandesAdminPage() {
                   <tr key={d.id}>
                     <td>
                       <b style={{ color: 'var(--text-primary)' }}>{d.beneficiaire?.prenom} {d.beneficiaire?.nom}</b>
-                      <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>📞 {d.beneficiaire?.telephone || 'Non renseigné'}</div>
+                      <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}> {d.beneficiaire?.telephone || 'Non renseigné'}</div>
                     </td>
                     <td>
                       <div style={{ fontWeight: '600' }}>{d.titre}</div>
@@ -228,15 +228,15 @@ function DemandesAdminPage() {
                         {d.statut === 'EN_ATTENTE' && (
                           <>
                             <button className="btn btn-green btn-sm" onClick={() => handleUpdateStatus(d.id, 'ACCEPTEE')}>
-                              ✓ Accepter
+                               Accepter
                             </button>
                             <button className="btn btn-red btn-sm" onClick={() => handleUpdateStatus(d.id, 'REFUSEE')}>
-                              ✗ Refuser
+                               Refuser
                             </button>
                           </>
                         )}
                         <button className="btn btn-white btn-sm" onClick={() => supprimer(d.id)} style={{ padding: '6px' }}>
-                          🗑️
+                          
                         </button>
                       </div>
                     </td>
