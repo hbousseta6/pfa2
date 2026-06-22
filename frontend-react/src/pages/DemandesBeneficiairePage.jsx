@@ -280,7 +280,7 @@ function DemandesBeneficiairePage() {
                   <input 
                     type="text" 
                     required 
-                    placeholder="Ex: Panier alimentaire de base, Vêtements chauds" 
+                    placeholder="Ex: Panier alimentaire de base, Panier de fruits et légumes" 
                     value={formData.titre} 
                     onChange={e => setFormData({ ...formData, titre: e.target.value })} 
                   />

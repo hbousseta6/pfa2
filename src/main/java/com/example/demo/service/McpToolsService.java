@@ -637,7 +637,6 @@ public class McpToolsService {
     }
 
     @Transactional
-    @Transactional
     public Map<String, Object> updateDonation(Long id, String statut, String titre, Float quantite) {
         Don don = donRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Don introuvable avec l'id : " + id));
